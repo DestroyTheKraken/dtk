@@ -1,24 +1,27 @@
-# dtk (archive — tooling experiment)
+# Destroy the Kraken (DTK)
 
-This repository is a **mock local-IT practice** I stood up to learn Grok Build and other AI tooling: brand copy, a site tree, service packages, and installer links.
+Public-facing studio site and portfolio content for [destroythekraken.com](https://www.destroythekraken.com/).
 
-I considered running a home IT support business. I would rather work **on a team**. I am not offering those services. This tree is context for how I test tools, not a company homepage.
+**This tree is website content only.** Deploy and ops are done with Grok Build (or your chosen host workflow)—not with checklists or helper scripts in this repo.
 
-**Current portfolio:** [homelab](https://github.com/DestroyTheKraken/homelab) · [aide-os](https://github.com/DestroyTheKraken/aide-os)
+```text
+DTK/
+├── site/          # What ships: HTML, CSS, JS, images, public data, downloads
+├── LICENSE
+├── README.md
+├── AGENTS.md
+└── .admin/        # Local-only / ignored — not public content (do not curate as “todo later”)
+```
 
-## What you will find
+## `site/`
 
-| Path | What it was for |
-|------|-----------------|
-| `brand/` | Practice brand and methodology copy |
-| `site/` | Static pages used while testing publish tooling |
-| `products/` | Pointers at installer experiments (see HickMedia) |
-| `vts/` | Mock field-ops notes for the fictional service line |
-| `docs/` | How this tree was organized |
+| Path | Role |
+|------|------|
+| `*.html` | Public pages (Home, Services, Lab, Console, About, …) |
+| `theme.css`, `css/`, `js/` | Presentation and Console behavior |
+| `img/`, `assets/` | Images |
+| `data/` | Public JSON for the Console page |
+| `hickmedia.sh`, `hickmedia/` | Public installer download artifacts |
+| `robots.txt`, `sitemap.xml` | Crawlers |
 
-Local NAS paths and live publish commands in older files are operator leftovers. Ignore them.
-
-## Contact
-
-Job search: [joshua.hickman1@gmail.com](mailto:joshua.hickman1@gmail.com)  
-Studio: [destroythekraken@gmail.com](mailto:destroythekraken@gmail.com)
+Projects layout rules: [`../README.md`](../README.md).

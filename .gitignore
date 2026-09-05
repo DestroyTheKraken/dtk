@@ -1,28 +1,18 @@
-# Local-only contact / full PII copies — never publish or pack
-brand/private/
-**/*PRIVATE*
-**/*.FULL.md
-site/dist/
+# Admin / non-public (do not treat as site content)
+.admin/
 
-# deps / bulk
+# Build / local
+site/dist/
+**/.env
+**/*secret*
+**/*credential*
+*.pem
+id_rsa*
+*.key
+
+# Bulk
 **/node_modules/
-**/.git/
 *.iso
 *.deb
 *.img
 *.img.xz
-**/.env
-**/*secret*
-**/*credential*
-
-# do not nest external symlinks
-vts-external/
-
-# --- secrets / inventory dumps ---
-.env
-*.pem
-id_rsa*
-*.key
-tailscale-status.json
-**/*secret*
-**/*credential*

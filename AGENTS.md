@@ -1,24 +1,16 @@
-# AGENTS — DestroyTheKraken (DTK)
+# AGENTS — DTK
 
-## Identity
+**Scope:** Public-facing website content under `site/` only.
 
-- **Brand:** DestroyTheKraken (DTK) — portfolio and installers.
-- **Service line:** Valley Tech Support (`vts/`) — rural IT / network / media center jobs.
-- **Product:** Sovereign Media Hub (`products/media-hub` → HickMedia).
+## Do
 
-## Working directory
+- Edit pages, styles, scripts, images, and public `data/` that the site serves.
+- Keep naming consistent with `~/Projects/README.md`.
 
-Prefer **`~/DTK`** for brand + site + combined context.
+## Do not
 
-| Path | Use |
-|------|-----|
-| `~/DTK` | Brand, website publish |
-| `~/DTK/vts` | VTS ops (symlink to Documents/valley-tech-support) |
-| `~/DTK/products/media-hub` | HickMedia installer (symlink) |
-| `~/HickMedia` | Same media-hub repo (direct) |
-| `~/valley-tech-support` | Same VTS tree (direct) |
+- Add deploy guides, publish shell scripts, Cloudflare how-tos, or “run this later” runbooks here.
+- Treat `.admin/` as part of the product surface (it is local/ignored overflow—not a second project to maintain).
+- Put HickMedia / lab infra / VTS field kits in visible DTK folders (those belong under `HOME_LAB` / ignored admin, not the public site tree).
 
-## Safety
-
-- No secrets in git; exclude NAS `.env` / `.nc-hub-secrets`.  
-- Phone/public contact on site is intentional marketing copy from Content_Master.  
+Deployment: use **Grok Build** (or host tooling). Do not invent manual publish docs in this repo.
