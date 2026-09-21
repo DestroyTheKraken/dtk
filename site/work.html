@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Work · Destroy the Kraken</title>
-  <meta name="description" content="Selected projects by Joshua Hickman — iCAP Battery and AIDE_OS / Practice lab, with links to live apps and GitHub documentation." />
+  <meta name="description" content="Selected work: live tools, Linux lab, network installers, and local IT notes from Destroy the Kraken / Joshua Hickman." />
   <meta name="theme-color" content="#050508" />
   <link rel="canonical" href="https://www.destroythekraken.com/work.html" />
   <link rel="icon" type="image/png" href="img/logo.png" />
+  <meta property="og:title" content="Work · Destroy the Kraken" />
+  <meta property="og:description" content="Selected work: live tools, Linux lab, network installers, and local IT notes from Destroy the Kraken / Joshua Hickman." />
+  <meta property="og:image" content="https://www.destroythekraken.com/img/og-default.png" />
+  <meta property="og:url" content="https://www.destroythekraken.com/work.html" />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="theme.css?v=20260921portfolio" />
+  <link rel="stylesheet" href="theme.css?v=20260921glow1" />
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -40,49 +44,170 @@
         <p class="eyebrow">Portfolio</p>
         <h1>Selected work</h1>
         <p class="lead">
-          Live apps and lab systems I build to learn in public — with documentation you can open
-          on GitHub. Screenshots and run notes live with each project.
+          Live tools, lab systems, and local jobs I can describe without naming the household.
         </p>
 
-        <div class="work-grid">
-          <article class="panel work-card reveal">
-            <div class="work-meta">
-              <span class="chip">Live app</span>
-              <span class="chip">Career discovery</span>
-            </div>
-            <h3>iCAP Battery</h3>
-            <p>
-              Browser career-discovery sitting: Interest, Cognition, Affect, and Process — with
-              local export and a coach-ready profile markdown. Built for honest pilot testing, not
-              hiring screens.
-            </p>
-            <div class="work-links">
-              <a href="https://icap.destroythekraken.com/">Open live app →</a>
-              <a href="https://github.com/DestroyTheKraken/icap-battery">GitHub repo →</a>
-              <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/README.md">README →</a>
-              <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/docs/testing/SPRINT-TEST-REPORT-2026-09.md">Sprint notes →</a>
-            </div>
-          </article>
+        <div class="door-row" aria-label="Choose your path">
+          <div class="door">
+            <a class="btn btn-primary" href="#homes-shops">I need the network or the computers fixed</a>
+            <p class="door-hint">Local IT · jump past the lab jargon</p>
+          </div>
+          <div class="door">
+            <a class="btn btn-secondary" href="#operators">I’m here for the portfolio</a>
+            <p class="door-hint">Hiring managers · start with the operator shelf</p>
+          </div>
+        </div>
 
-          <article class="panel work-card reveal">
-            <div class="work-meta">
-              <span class="chip">Lab</span>
-              <span class="chip">Linux learning</span>
-            </div>
-            <h3>AIDE_OS / Practice</h3>
-            <p>
-              Resetable practice environments and lesson structure for Linux fundamentals and LFCS
-              prep — sandboxes, progress files, and coach-friendly session design modeled for
-              hands-on learning.
+        <div class="shelf" id="operators">
+          <h2>For hiring managers and operators</h2>
+          <p class="shelf-intro">
+            Shipped artifacts and the lab I use so the systems work stays real. I use AI to scaffold;
+            I test and own the result.
+          </p>
+          <div class="work-grid">
+            <article class="panel work-card">
+              <div class="work-meta">
+                <span class="chip">Live app</span>
+                <span class="chip">Career discovery</span>
+              </div>
+              <h3>iCAP Battery</h3>
+              <p>
+                A browser session that maps interest, thinking, affect, and work style, then writes
+                a plain-language profile the person can save on their own machine. Built for honest
+                pilot use — not a hiring screen.
+              </p>
+              <div class="work-links">
+                <a href="https://icap.destroythekraken.com/">Open live app →</a>
+                <a href="https://github.com/DestroyTheKraken/icap-battery">GitHub repo →</a>
+                <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/README.md">README →</a>
+                <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/docs/testing/SPRINT-TEST-REPORT-2026-09.md">Sprint notes →</a>
+              </div>
+            </article>
+
+            <article class="panel work-card">
+              <div class="work-meta">
+                <span class="chip">Lab</span>
+                <span class="chip">Linux learning</span>
+              </div>
+              <h3>AIDE_OS / Practice</h3>
+              <p>
+                Resettable Linux practice environments and session structure for fundamentals and
+                LFCS-style work — sandboxes, progress files, and written sessions. This is how the
+                systems side stays honest.
+              </p>
+              <div class="work-links">
+                <a href="https://github.com/DestroyTheKraken">GitHub (DestroyTheKraken) →</a>
+                <a href="https://github.com/DestroyTheKraken?tab=repositories">Repositories →</a>
+              </div>
+              <p class="muted" style="margin-top:1rem;font-size:0.9rem">
+                Local lab trees also live on my workstation. Public write-ups and READMEs are linked
+                from GitHub as they ship.
+              </p>
+            </article>
+
+            <article class="panel work-card">
+              <div class="work-meta">
+                <span class="chip">Lab</span>
+                <span class="chip">Networking</span>
+              </div>
+              <h3>Premises lab</h3>
+              <p>
+                Redacted spec sheets for the home lab: VyOS edge, lab LAN vs home LAN, Ubuntu fleet,
+                dual Tailscale tenancy, no inbound WAN ports. Written so a reviewer can see how the
+                network is actually laid out.
+              </p>
+              <div class="work-links">
+                <a href="https://github.com/DestroyTheKraken/homelab">homelab on GitHub →</a>
+                <a href="network.html">Plain-language scroll story →</a>
+              </div>
+            </article>
+
+            <article class="panel work-card">
+              <div class="work-meta">
+                <span class="chip">Installer</span>
+                <span class="chip">Ubuntu</span>
+              </div>
+              <h3>SSH + UFW + Tailscale bootstrap</h3>
+              <p>
+                First-hour Ubuntu pattern: OpenSSH, firewall, Tailscale. Auth keys stay out of the
+                repo. Portfolio script, not a product.
+              </p>
+              <div class="work-links">
+                <a href="https://github.com/DestroyTheKraken/ssh-ufw-ts-install">GitHub →</a>
+              </div>
+            </article>
+
+            <article class="panel work-card">
+              <div class="work-meta">
+                <span class="chip">Installer</span>
+                <span class="chip">Nextcloud</span>
+              </div>
+              <h3>Nextcloud Hub installer</h3>
+              <p>
+                Debian/Ubuntu installer script for a Nextcloud hub. Portfolio piece for private
+                file/setup work — the same “make it yours” problem as a family or shop that does not
+                want everything in someone else’s cloud.
+              </p>
+              <div class="work-links">
+                <a href="https://github.com/DestroyTheKraken/nc-lin-cs">GitHub →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="shelf" id="homes-shops">
+          <h2>For homes and shops</h2>
+          <p class="shelf-intro">
+            If the Wi-Fi drops in the back room, the printer will not print, or nobody wants to
+            touch “that box,” this is the shelf for you. Okanogan County houses, shops, churches,
+            and small offices — plain work, written notes when we are done.
+          </p>
+          <div class="work-grid">
+            <article class="panel work-card">
+              <h3>Wi-Fi and the network</h3>
+              <p>
+                Starlink, mesh Wi-Fi, dead spots, and the office that dies when someone starts a
+                call. Map what you already have. Make it boring and dependable.
+              </p>
+            </article>
+            <article class="panel work-card">
+              <h3>Keep traffic in its lane</h3>
+              <p>
+                Separate household devices from guest, IoT, and lab traffic so everyday use stays
+                predictable — the same habit as a calm home network and a work network under one
+                roof.
+              </p>
+            </article>
+            <article class="panel work-card">
+              <h3>The everyday stuff people avoid</h3>
+              <p>
+                Logins, printers, backups, the box everyone is afraid to touch. Appointment-style,
+                on your equipment when we can.
+              </p>
+            </article>
+            <article class="panel work-card">
+              <h3>Keep it on your gear</h3>
+              <p>
+                Files and setups that stay on your own equipment instead of disappearing into a
+                subscription you cannot leave. You should be able to open the result without me in
+                the room.
+              </p>
+            </article>
+          </div>
+          <article class="panel path-box">
+            <h3>Local stories stay private</h3>
+            <p class="muted">
+              I don’t publish customer names or private details here. When a job can be shared
+              without identifying anyone, a short before / what I did / after note will appear on
+              this page.
             </p>
-            <div class="work-links">
-              <a href="https://github.com/DestroyTheKraken">GitHub (DestroyTheKraken) →</a>
-              <a href="https://github.com/DestroyTheKraken?tab=repositories">Repositories →</a>
-            </div>
-            <p class="muted" style="margin-top:1rem;font-size:0.9rem">
-              Local lab trees also live on my workstation (<code>~/Practice</code>, <code>~/AIDE_OS</code>).
-              Public write-ups and READMEs are linked from GitHub as they ship.
+            <p class="muted">
+              Need help now? Tell me what is breaking — I’ll say whether I’ve done that kind of job
+              before.
             </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="contact.html#work">Tell me what’s breaking</a>
+            </div>
           </article>
         </div>
       </div>
