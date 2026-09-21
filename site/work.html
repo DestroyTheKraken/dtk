@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work · Destroy the Kraken</title>
+  <meta name="description" content="Selected projects by Joshua Hickman — iCAP Battery and AIDE_OS / Practice lab, with links to live apps and GitHub documentation." />
+  <meta name="theme-color" content="#050508" />
+  <link rel="canonical" href="https://www.destroythekraken.com/work.html" />
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css?v=20260921portfolio" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="sky-veil" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap inner">
+      <a class="brand" href="/">
+        <img src="img/logo.png" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Destroy the Kraken</span>
+          <span class="brand-tag">Joshua Hickman · Studio</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h1>Selected work</h1>
+        <p class="lead">
+          Live apps and lab systems I build to learn in public — with documentation you can open
+          on GitHub. Screenshots and run notes live with each project.
+        </p>
+
+        <div class="work-grid">
+          <article class="panel work-card reveal">
+            <div class="work-meta">
+              <span class="chip">Live app</span>
+              <span class="chip">Career discovery</span>
+            </div>
+            <h3>iCAP Battery</h3>
+            <p>
+              Browser career-discovery sitting: Interest, Cognition, Affect, and Process — with
+              local export and a coach-ready profile markdown. Built for honest pilot testing, not
+              hiring screens.
+            </p>
+            <div class="work-links">
+              <a href="https://icap.destroythekraken.com/">Open live app →</a>
+              <a href="https://github.com/DestroyTheKraken/icap-battery">GitHub repo →</a>
+              <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/README.md">README →</a>
+              <a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/docs/testing/SPRINT-TEST-REPORT-2026-09.md">Sprint notes →</a>
+            </div>
+          </article>
+
+          <article class="panel work-card reveal">
+            <div class="work-meta">
+              <span class="chip">Lab</span>
+              <span class="chip">Linux learning</span>
+            </div>
+            <h3>AIDE_OS / Practice</h3>
+            <p>
+              Resetable practice environments and lesson structure for Linux fundamentals and LFCS
+              prep — sandboxes, progress files, and coach-friendly session design modeled for
+              hands-on learning.
+            </p>
+            <div class="work-links">
+              <a href="https://github.com/DestroyTheKraken">GitHub (DestroyTheKraken) →</a>
+              <a href="https://github.com/DestroyTheKraken?tab=repositories">Repositories →</a>
+            </div>
+            <p class="muted" style="margin-top:1rem;font-size:0.9rem">
+              Local lab trees also live on my workstation (<code>~/Practice</code>, <code>~/AIDE_OS</code>).
+              Public write-ups and READMEs are linked from GitHub as they ship.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="y"></span> Joshua Hickman · Destroy the Kraken</p>
+      <p>
+        <a href="/">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
