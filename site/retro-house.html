@@ -130,6 +130,18 @@
       .film-scroller { scroll-behavior: auto; }
       .film-slide { animation: none; opacity: 1; }
     }
+    .diy-line {
+      margin: 0.75rem 0 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--panel-border);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -245,10 +257,36 @@
             </li>
             <li>A network-attached TV, used as the lab monitor. HDMI in, no extra display adapter.</li>
           </ul>
+          <p class="eyebrow">Do it yourself</p>
           <p>
-            The theme and the settings, without games or accounts, are a one-step
-            install for anyone building the same look on their own library.
-            <a href="https://github.com/DestroyTheKraken/retro-house" rel="noopener noreferrer">Retro House on GitHub</a>.
+            Download Batocera for your PC from
+            <a href="https://batocera.org/download" rel="noopener noreferrer">batocera.org/download</a>
+            and follow the
+            <a href="https://wiki.batocera.org/install_batocera" rel="noopener noreferrer">install steps</a>.
+            <a href="https://www.youtube.com/watch?v=u5c6KZLUWTM" rel="noopener noreferrer">This walkthrough</a>
+            shows the same job for someone who does not want a command line yet:
+            write the image, boot the PC, and get to the menu.
+          </p>
+          <p>
+            When Batocera is on the network, open its terminal and paste this one line.
+            It adds my splash and menu settings. It does not add games, a Wi-Fi name,
+            or a ScreenScraper account. The machine reboots when the line finishes.
+          </p>
+          <pre class="diy-line"><code id="diy-cmd">curl -fsSL https://raw.githubusercontent.com/DestroyTheKraken/retro-house/main/install.py -o /tmp/retro-house-install.py &amp;&amp; python3 /tmp/retro-house-install.py &amp;&amp; reboot</code></pre>
+          <p>
+            <button type="button" class="btn btn-secondary" id="diy-copy">Copy the line</button>
+          </p>
+          <p class="muted">
+            The script and the theme credits are on
+            <a href="https://github.com/DestroyTheKraken/retro-house" rel="noopener noreferrer">GitHub</a>.
+          </p>
+          <p>
+            If that looks too hard, give me a call and I will install and configure it
+            for $100 an hour, one hour minimum. With my script, that hour covers the
+            install, the setup, and a basic walk-through of the console. You buy the
+            hardware.
+            <a href="contact.html">Contact me</a>
+            if you need recommendations.
           </p>
           <p class="eyebrow">Nerd talk</p>
           <p class="muted">
@@ -274,7 +312,20 @@
       </p>
     </div>
   </footer>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    var copyBtn = document.getElementById("diy-copy");
+    var copyCmd = document.getElementById("diy-cmd");
+    if (copyBtn && copyCmd) {
+      copyBtn.addEventListener("click", function () {
+        var text = copyCmd.textContent;
+        var done = function () { copyBtn.textContent = "Copied"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        }
+      });
+    }
+  </script>
   <script src="js/site.js" defer></script>
   <script>
     (function () {
