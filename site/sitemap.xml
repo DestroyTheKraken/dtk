@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.destroythekraken.com/</loc></url>
-  <url><loc>https://www.destroythekraken.com/product.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/services.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/work.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/retro-house.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/about.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/contact.html</loc></url>
-  <url><loc>https://www.destroythekraken.com/network.html</loc></url>
+  <url><loc>https://www.destroythekraken.com/local-support</loc></url>
+  <url><loc>https://www.destroythekraken.com/development</loc></url>
+  <url><loc>https://www.destroythekraken.com/portfolio</loc></url>
+  <url><loc>https://www.destroythekraken.com/contact</loc></url>
 </urlset>

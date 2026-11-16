@@ -2,5 +2,17 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/portfolio", "permanent": true },
+    { "source": "/work", "destination": "/portfolio", "permanent": true },
+    { "source": "/services", "destination": "/local-support", "permanent": true },
+    { "source": "/product", "destination": "/development", "permanent": true },
+    { "source": "/resources", "destination": "/contact", "permanent": true },
+    { "source": "/network", "destination": "/portfolio", "permanent": true },
+    { "source": "/retro-house", "destination": "/portfolio", "permanent": true },
+    { "source": "/lab-notes", "destination": "/portfolio", "permanent": true },
+    { "source": "/lab-batocera", "destination": "/portfolio", "permanent": true },
+    { "source": "/case-study-remote-family-desktop", "destination": "/portfolio", "permanent": true }
+  ]
 }

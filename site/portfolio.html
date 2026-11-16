@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio · Destroy the Kraken</title>
+  <meta name="description" content="Labs, installers, and small systems Joshua Hickman has built and tested. Linux, networking, and home-lab work, with links to the public repos." />
+  <meta name="theme-color" content="#050508" />
+  <link rel="canonical" href="https://www.destroythekraken.com/portfolio" />
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <meta property="og:title" content="Portfolio · Destroy the Kraken" />
+  <meta property="og:description" content="Labs, installers, and small systems. A straight record of what shipped and what it runs on." />
+  <meta property="og:image" content="https://www.destroythekraken.com/img/og-default.png" />
+  <meta property="og:url" content="https://www.destroythekraken.com/portfolio" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css?v=20261113b" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <a class="brand" href="/">
+          <img src="img/logo.png" alt="" width="44" height="44" />
+          <span>Destroy the Kraken</span>
+        </a>
+        <p class="brand-tag">Joshua Hickman</p>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li><a href="/local-support">Local support</a></li>
+          <li><a href="/development">Development</a></li>
+          <li><a href="/portfolio" aria-current="page">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-stack">
+    <div class="intro">
+      <h1 id="content" tabindex="-1">Portfolio</h1>
+      <p>Systems I have built, installed, and tested. If you are hiring, read this as a record of practice. I use AI to scaffold. I test and own the result.</p>
+    </div>
+
+    <section class="band bar-1">
+      <div class="band-inner">
+        <h2>iCAP Battery</h2>
+        <p>A browser session that maps interests, thinking, mood, and work style, then writes a plain-language profile the person can save on their own machine. It is built for an honest pilot, not as a hiring screen.</p>
+        <figure class="shot">
+          <img src="img/icap-battery.png?v=20261113" width="1600" height="778" alt="iCAP Battery screen with the Interest, Cognition, Affect, and Process cards." />
+        </figure>
+        <figure class="shot">
+          <img src="img/icap-profile.png?v=20261113" width="1600" height="659" alt="iCAP profile screen with an interest chart and a short-session summary." />
+        </figure>
+        <figure class="shot">
+          <img src="img/icap-sources.png?v=20261113" width="1600" height="807" alt="iCAP sources page naming HEXACO-PI-R 100, ICAR-60, and Automated O-Span." />
+        </figure>
+        <ul class="links">
+          <li><a href="https://icap.destroythekraken.com/">Open the live app</a></li>
+          <li><a href="https://github.com/DestroyTheKraken/icap-battery">GitHub repo</a></li>
+          <li><a href="https://github.com/DestroyTheKraken/icap-battery/blob/main/docs/testing/SPRINT-TEST-REPORT-2026-09.md">Sprint notes</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-2">
+      <div class="band-inner">
+        <h2>AIDE_OS and Practice</h2>
+        <p>Resettable Linux practice environments for fundamentals and LFCS-style work. Each world has a sandbox, progress files, and a written session. This is how the systems practice stays honest.</p>
+        <p>DTK AideLMS is the desk for that study. It runs on its own laptop, beside the lab, and it is not a Proxmox node. The frame below is that desk on a Sunday session: a manual-page lesson on one side, and a Proxmox setup video on the other.</p>
+        <figure class="shot">
+          <img src="img/aidelms-desk.png?v=20261116" width="1183" height="625" alt="DTK AideLMS lesson, Read a manual page, beside a Proxmox setup video." />
+        </figure>
+        <ul class="links">
+          <li><a href="https://github.com/DestroyTheKraken">GitHub profile</a></li>
+          <li><a href="https://github.com/DestroyTheKraken?tab=repositories">Repositories</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-3">
+      <div class="band-inner">
+        <h2>Premises lab</h2>
+        <p>Redacted notes for the home lab. VyOS sits at the edge. LabNet stays apart from the rest of the house. Three used ThinkCentre machines are one Proxmox cluster, dtk-cloud, on Proxmox VE 9.2. The control seat is a separate Ubuntu desktop. The cluster nodes are on the Destroy the Kraken tailnet, tagged for operations. No ports are opened inbound from the public internet. This frame is the datacenter view from that control seat.</p>
+        <figure class="shot">
+          <img src="img/proxmox-dtk-cloud.png?v=20261116" width="1920" height="1080" alt="Proxmox VE 9.2 datacenter dtk-cloud with nodes n1, n2, and n3 online and no guests yet." />
+        </figure>
+        <figure class="shot">
+          <img src="img/premises-lab-disks.png?v=20261113" width="617" height="615" alt="Ubuntu startup-disk window aimed at a USB stick on the lab machine." />
+        </figure>
+        <ul class="links">
+          <li><a href="https://github.com/DestroyTheKraken/homelab">homelab on GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-1">
+      <div class="band-inner">
+        <h2>Private family Minecraft server</h2>
+        <p>A small world for a short list of people I approve. I am the only one who approves who gets in. The ThinkCentre machines that hosted it are now the Proxmox cluster above. No game guest is running there yet. The point of the hardware is that it is cheap to keep.</p>
+        <p>When it is up again, Bedrock players join through Geyser. There is no fee, and only the official Minecraft app is used. The world stays off the public internet.</p>
+      </div>
+    </section>
+
+    <section class="band bar-2">
+      <div class="band-inner">
+        <h2>The Retro House</h2>
+        <p>This is the home lab I develop on. The network-attached TV is the monitor. The same box has stood in for a conference room, a media hub, a classroom display, and digital signage. Games stay in the house.</p>
+        <p>Batocera 43.1 is installed on the internal disk of that used small-office PC. The boot screen reads Destroy the Kraken Studios. Pads and an arcade stick are the controls. Movies and music play through Kodi from the family’s own library on the home server. Those files are not copied onto the console.</p>
+        <figure class="shot">
+          <img src="img/lan-media-home.png?v=20261113" width="1600" height="305" alt="DTK Media home on the local network, with Movies, Shows, Music, YouTube, and Live TV." />
+        </figure>
+        <ul class="links">
+          <li><a href="https://github.com/DestroyTheKraken/retro-house">GitHub repo</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-3">
+      <div class="band-inner">
+        <h2>SSH, UFW, and Tailscale bootstrap</h2>
+        <p>A first-hour Ubuntu pattern: OpenSSH, the UFW firewall, and Tailscale. Authentication keys stay out of the repository. This is a portfolio script, not a product for sale.</p>
+        <ul class="links">
+          <li><a href="https://github.com/DestroyTheKraken/ssh-ufw-ts-install">GitHub repo</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-1">
+      <div class="band-inner">
+        <h2>Nextcloud Hub installer</h2>
+        <p>A Debian and Ubuntu installer script for a Nextcloud hub. It is the same kind of problem as a family or a shop that wants files on equipment they control, instead of in someone else’s cloud.</p>
+        <ul class="links">
+          <li><a href="https://github.com/DestroyTheKraken/nc-lin-cs">GitHub repo</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band bar-2">
+      <div class="band-inner">
+        <h2>Where this sits</h2>
+        <p>I am changing careers into Linux, networking, and IT operations. LFS101 and LFS207 are complete, as of April 2026. Network+ is the exam I am studying now. Security+ comes after that. The LFCS exam is purchased, with a winter 2026–2027 target.</p>
+        <p>Client work for shops and drink makers is on <a href="/local-support">Local support</a> and <a href="/development">Development</a>. I use AI to scaffold. I test and own the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="identity">
+        <img src="img/joshua-hickman.jpg" width="480" height="480" alt="Joshua Hickman" />
+        <div>
+          <p class="identity-name">Joshua Hickman</p>
+          <ul class="social">
+            <li><a href="https://x.com/jhick1585" rel="me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/joshua-hickman-14508a24" rel="me">LinkedIn</a></li>
+            <li><a href="https://github.com/DestroyTheKraken" rel="me">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p>© <span id="y">2026</span> Joshua Hickman · <a href="mailto:destroythekraken@gmail.com">destroythekraken@gmail.com</a></p>
+      <nav class="nav" aria-label="Footer">
+        <ul>
+          <li><a href="/local-support">Local support</a></li>
+          <li><a href="/development">Development</a></li>
+          <li><a href="/portfolio" aria-current="page">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
