@@ -93,9 +93,11 @@
     if (submitBtn) submitBtn.disabled = true;
 
     const about = form.querySelector("input[name=about]:checked");
+    const offer = form.querySelector("input[name=offer]:checked");
     const body = [
       `Name: ${form.name.value.trim()}`,
       `Email: ${form.email.value.trim()}`,
+      `Offer: ${offer ? offer.value : ""}`,
       `About: ${about ? about.value : ""}`,
       "",
       form.message.value.trim(),
@@ -103,7 +105,7 @@
 
     const url =
       "mailto:destroythekraken@gmail.com" +
-      `?subject=${encodeURIComponent("Note from the website")}` +
+      `?subject=${encodeURIComponent(offer && offer.dataset.subject ? offer.dataset.subject : "Note from the website")}` +
       `&body=${encodeURIComponent(body)}`;
 
     say("Your email app should open with this note. If it does not, write to destroythekraken@gmail.com.");

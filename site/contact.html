@@ -17,6 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="theme.css?v=20261113c" />
+  <link rel="stylesheet" href="assets/dtk-cta.css?v=20261130" />
+  <script>document.documentElement.classList.add("dtk-js");</script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -29,7 +31,12 @@
         </a>
         <p class="brand-tag">Joshua Hickman</p>
       </div>
-      <nav class="nav" aria-label="Primary">
+      <!-- [DTK-NAV] BEGIN: toggle + collapsible nav -->
+      <button class="dtk-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="dtk-nav-toggle__bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="nav dtk-nav" id="primary-nav" aria-label="Primary">
         <ul>
           <li><a href="/local-support">Local support</a></li>
           <li><a href="/development">Development</a></li>
@@ -37,13 +44,31 @@
           <li><a href="/contact" aria-current="page">Contact</a></li>
         </ul>
       </nav>
+      <!-- [DTK-NAV] END -->
+      <!-- [DTK-HEADER-CTA] desktop only -->
+      <a class="dtk-btn dtk-btn--primary dtk-header-cta" href="/contact?offer=call">Book a free call</a>
     </div>
   </header>
 
   <main id="main">
     <div class="intro">
       <h1 id="content" tabindex="-1">Contact</h1>
-      <p>Email is how I read new work. Use the form and your email app will open, addressed to <a href="mailto:destroythekraken@gmail.com">destroythekraken@gmail.com</a>. I do not keep a copy of the note on this website.</p>
+      <p>Pick how you want to start, then send the note. Your email app will open, addressed to <a href="mailto:destroythekraken@gmail.com">destroythekraken@gmail.com</a>. I do not keep a copy of the note on this website.</p>
+      <!-- [DTK-CTA] BEGIN: offer pair -->
+      <div class="dtk-cta">
+        <div class="dtk-cta__buttons">
+          <div class="dtk-cta__item">
+            <a class="dtk-btn dtk-btn--primary" href="/contact?offer=call">Book a free call</a>
+            <p class="dtk-cta__helper">Up to 1 hour, by phone.</p>
+          </div>
+          <div class="dtk-cta__item">
+            <a class="dtk-btn dtk-btn--secondary" href="/contact?offer=diagnostic">Book a $25 on-site diagnostic</a>
+          </div>
+        </div>
+        <p class="dtk-cta__note">I&rsquo;ll email you a written report within 24 hours.</p>
+      </div>
+      <!-- [DTK-CTA] END -->
+      <p class="dtk-contact-email">Email: <a href="mailto:destroythekraken@gmail.com">destroythekraken@gmail.com</a></p>
       <noscript>
         <p>JavaScript is off, so the addition check will not run. You can still use the form, or write straight to destroythekraken@gmail.com.</p>
       </noscript>
@@ -81,6 +106,25 @@
           />
           <p id="email-hint" class="hint">I reply to this address.</p>
         </div>
+
+        <!-- [DTK-CONTACT] BEGIN: offer chooser (preselected by ?offer=call|diagnostic via dtk-cta.js) -->
+        <fieldset class="dtk-offer">
+          <legend>How do you want to start?</legend>
+          <div class="choice">
+            <input id="offer-call" name="offer" type="radio" value="Free phone discovery call" data-offer="call" data-subject="Free call request from the website" />
+            <label for="offer-call">Book a free call<small>Up to 1 hour, by phone.</small></label>
+          </div>
+          <div class="choice">
+            <input id="offer-diagnostic" name="offer" type="radio" value="$25 on-site diagnostic" data-offer="diagnostic" data-subject="On-site diagnostic request from the website" />
+            <label for="offer-diagnostic">Book a $25 on-site diagnostic</label>
+          </div>
+          <div class="choice">
+            <input id="offer-none" name="offer" type="radio" value="Just a question" />
+            <label for="offer-none">Just a question</label>
+          </div>
+          <p class="hint">I&rsquo;ll email you a written report within 24 hours.</p>
+        </fieldset>
+        <!-- [DTK-CONTACT] END -->
 
         <fieldset>
           <legend>What is this about? (required)</legend>
@@ -158,6 +202,7 @@
       </nav>
     </div>
   </footer>
-  <script src="js/site.js" defer></script>
+  <script src="js/site.js?v=20261130" defer></script>
+  <script src="assets/dtk-cta.js?v=20261130" defer></script>
 </body>
 </html>
