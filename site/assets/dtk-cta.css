@@ -421,3 +421,76 @@
     margin-inline-start: auto;
   }
 }
+
+/* ---------- [DTK-PRICING] Simple, upfront pricing ---------- */
+#pricing,
+.dtk-pricing {
+  scroll-margin-top: 5.75rem;
+}
+
+.dtk-pricing .dtk-price-list {
+  display: grid;
+  gap: 0;
+  margin: 1.25rem 0 1.35rem;
+  padding: 0;
+}
+
+.dtk-price {
+  margin: 0;
+  padding: 1.05rem 0 1.15rem;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.dtk-price:first-child {
+  padding-top: 0.35rem;
+}
+
+.dtk-price:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.35rem;
+}
+
+.dtk-price dt {
+  margin: 0 0 0.35rem;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.dtk-price dd {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.dtk-price-discount {
+  margin: 0.75rem 0 0;
+  padding: 0.9rem 1.15rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  background: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+  border-radius: 0.6rem;
+}
+
+.dtk-cta__discount {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.dtk-cta__discount a,
+.dtk-pricing a {
+  color: var(--accent);
+}
+
+.dtk-offer .hint a {
+  color: var(--accent);
+}
