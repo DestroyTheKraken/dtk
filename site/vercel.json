@@ -4,6 +4,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "destroythekraken\\.com" }],
+      "destination": "https://www.destroythekraken.com/:path*",
+      "permanent": true
+    },
     { "source": "/about", "destination": "/portfolio", "permanent": true },
     { "source": "/work", "destination": "/portfolio", "permanent": true },
     { "source": "/services", "destination": "/local-support", "permanent": true },
