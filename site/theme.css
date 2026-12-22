@@ -669,6 +669,76 @@ button:disabled {
   border: 0;
 }
 
+/* Portfolio: prominent demos CTA and full-width item grid.
+   Scoped to .portfolio-page so other pages keep the narrow column layout. */
+.portfolio-page .intro {
+  width: calc(100% - 2 * var(--pad));
+  max-width: none;
+}
+
+.portfolio-demos-cta {
+  margin: 1.35rem 0 0;
+  max-width: none;
+}
+
+.portfolio-demos-btn {
+  min-height: 52px;
+  padding: 0.85rem 1.7rem;
+  font-size: 1.08rem;
+  box-shadow:
+    0 0 0 1px rgba(var(--accent-rgb), 0.45),
+    0 0 28px rgba(var(--accent-rgb), 0.38);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  padding: 0 var(--pad) clamp(2.5rem, 6vw, 4rem);
+}
+
+.portfolio-grid .band {
+  min-width: 0;
+  padding-block: 1.15rem 1.35rem;
+  background: rgba(5, 5, 8, 0.42);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.9rem;
+}
+
+.portfolio-grid .band-inner {
+  width: auto;
+  margin: 0;
+  padding: 0 1.15rem 0 1.35rem;
+}
+
+.portfolio-grid h2,
+.portfolio-grid p,
+.portfolio-grid li,
+.portfolio-grid .shot {
+  max-width: none;
+}
+
+.portfolio-grid h2 {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+}
+
+.portfolio-grid .shot img {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .header-inner,
   .footer-inner {
