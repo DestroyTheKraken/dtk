@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Willow &amp; Wren Home Repair · Ops board (portfolio mock)</title>
+<style>
+  @font-face { font-family: Figtree; src: url("fonts/figtree.ttf"); font-weight: 300 800; }
+  @font-face { font-family: Fraunces; src: url("fonts/fraunces.ttf"); font-weight: 300 800; }
+  :root {
+    --bg: #050508;
+    --text: #f8f5ee;
+    --muted: #b4b0a8;
+    --accent: #649678;
+    --accent-2: #b4a0d2;
+    --panel: #0c0d11;
+    --line: rgba(248, 245, 238, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Figtree, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 22px 28px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1.1; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  .brand span { color: var(--accent-2); }
+  .sub { color: var(--muted); margin-top: 8px; font-size: 20px; }
+  .when { color: var(--muted); font-size: 18px; text-align: right; line-height: 1.35; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr;
+    gap: 18px;
+    padding: 18px 22px 16px;
+    min-height: 0;
+  }
+  section {
+    background: rgba(12, 13, 16, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  h2 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 30px;
+    font-weight: 560;
+  }
+  .done h2 { color: var(--accent); }
+  .todo h2 { color: var(--text); }
+  .wait h2 { color: var(--accent-2); }
+  .later h2 { color: var(--muted); }
+  article {
+    background: #101116;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 16px 13px;
+  }
+  .wait article { border-left-color: var(--accent-2); }
+  .later article { border-left-color: #6f6c67; }
+  article h3 { margin: 0 0 6px; font-size: 24px; font-weight: 650; }
+  article p { margin: 0; color: var(--muted); font-size: 20px; line-height: 1.35; }
+  footer {
+    padding: 0 28px 72px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  @media (orientation: landscape) {
+    header { padding: 18px 28px 12px; }
+    .brand { font-size: 32px; }
+    h2 { font-size: 28px; }
+    article h3 { font-size: 22px; }
+    article p { font-size: 18px; }
+    main { gap: 16px; padding: 16px 22px 12px; }
+  }
+  @media (orientation: portrait) {
+    main {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+  }
+
+  article.notice { border-left-color: #e0b15a; }
+  article a { color: #f8f5ee; }
+  article ol { margin: 8px 0 0 18px; padding: 0; color: #f8f5ee; font-size: 17px; line-height: 1.35; }
+  article li { margin: 0 0 6px; }
+
+  #reader {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 33.333vw;
+    height: 100vh;
+    background: #050508;
+    border-left: 1px solid rgba(248,245,238,0.16);
+    z-index: 20;
+    flex-direction: column;
+  }
+  #reader.open { display: flex; }
+  #reader .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(248,245,238,0.12);
+    color: #b4b0a8;
+    font-size: 15px;
+  }
+  #reader button {
+    background: transparent;
+    color: #f8f5ee;
+    border: 1px solid rgba(248,245,238,0.25);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font: inherit;
+    cursor: pointer;
+  }
+  #reader iframe { flex: 1; width: 100%; border: 0; background: #050508; }
+  body.reading main, body.reading header, body.reading footer { margin-right: 33.333vw; }
+
+  /* ===== DTK Ops Cockpit overlays (repurposed from the learning demo) ===== */
+  .demo-badge { display:inline-block; margin-left:10px; padding:2px 10px; border:1px solid var(--accent-2); color:var(--accent-2); border-radius:999px; font-size:15px; vertical-align:middle; font-family:Figtree,sans-serif; }
+  #dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 40; display: flex; gap: 10px; align-items:center;
+    background: rgba(12,13,17,0.92); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #dock .lbl { color: var(--muted); font-size: 14px; padding: 0 6px; }
+  .dbtn { background: #14151b; color: var(--text); border: 1px solid rgba(248,245,238,.22); border-radius: 999px; padding: 7px 14px; font: 600 16px Figtree, sans-serif; cursor: pointer; }
+  .dbtn:hover, .dbtn.on { border-color: var(--accent); background: rgba(100,150,120,.18); }
+  .dbtn kbd, .hint kbd { font: 600 13px Figtree, sans-serif; color: var(--accent-2); border: 1px solid rgba(180,160,210,.4); border-radius: 5px; padding: 1px 5px; margin-left: 6px; }
+  .ov-btn { background: #14151b; color: var(--text); border: 1px solid rgba(248,245,238,.22); border-radius: 9px; padding: 6px 12px; font: 600 15px Figtree, sans-serif; cursor: pointer; }
+  .ov-btn:hover { border-color: var(--accent); }
+  .ov-btn.primary { background: var(--accent); color: #050508; border-color: var(--accent); }
+  .hint { color: var(--muted); font-size: 14px; }
+  #keylog { color: var(--accent-2); font-size: 13px; min-width: 150px; text-align: right; }
+
+  /* Editor slide-up */
+  #editor-ov { position: fixed; left: 3vw; right: 3vw; bottom: 0; height: 78vh; z-index: 60;
+    transform: translateY(105%); transition: transform .28s ease;
+    background: rgba(8, 9, 13, 0.70); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(248,245,238,.2); border-bottom: 0; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 50px rgba(0,0,0,.55); display: flex; flex-direction: column; }
+  #editor-ov.open { transform: translateY(0); }
+  .ov-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .ov-head h2 { font-family: Fraunces, Georgia, serif; font-size: 24px; margin: 0; font-weight: 560; }
+  .tabs { display: flex; gap: 6px; margin-left: 10px; }
+  .tab { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; font: 600 15px Figtree, sans-serif; cursor: pointer; }
+  .tab.on { color: var(--text); border-color: var(--accent-2); background: rgba(180,160,210,.14); }
+  .grow { flex: 1; }
+  .ov-body { flex: 1; min-height: 0; display: flex; }
+  .pane { flex: 1; min-height: 0; display: none; }
+  .pane.on { display: flex; }
+  #md-pane { flex-direction: column; }
+  #milk { flex: 1; overflow: auto; padding: 8px 28px 16px; }
+  #milk .ProseMirror, #milk .milkdown { outline: none; min-height: 100%; }
+  #milk .editor, .milkdown .editor { outline: none; font-size: 19px; line-height: 1.5; color: var(--text); }
+  .milkdown h1, .milkdown h2, .milkdown h3 { font-family: Fraunces, Georgia, serif; color: var(--text); }
+  .milkdown h1 { font-size: 34px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .milkdown h2 { font-size: 27px; color: var(--accent); }
+  .milkdown a { color: var(--accent-2); }
+  .milkdown code { background: #16171d; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  .milkdown pre { background: #101116; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow: auto; }
+  .milkdown blockquote { border-left: 4px solid var(--accent); margin-left: 0; padding-left: 14px; color: var(--muted); }
+  .milkdown table { border-collapse: collapse; }
+  .milkdown th, .milkdown td { border: 1px solid var(--line); padding: 6px 10px; }
+  .milkdown th { background: rgba(100,150,120,.15); }
+  .milkdown .task-list-item { list-style: none; }
+  #md-fallback { display: none; flex: 1; width: 100%; background: transparent; color: var(--text); border: 0; padding: 16px 28px; font: 18px monospace; resize: none; }
+  .ov-foot { display: flex; gap: 12px; align-items: center; padding: 7px 16px; border-top: 1px solid var(--line); }
+
+  #code-pane { flex-direction: column; }
+  .code-top { flex: 1.1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 12px 4px; }
+  .code-col { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgba(5,5,8,.55); }
+  .code-col label, .prev-col label, .term label { padding: 4px 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--accent-2); border-bottom: 1px solid var(--line); }
+  .code-col textarea { flex: 1; min-height: 0; resize: none; background: transparent; color: #e9e4d8; border: 0; outline: none; padding: 8px 10px; font: 15px/1.45 "JetBrains Mono", "DejaVu Sans Mono", monospace; tab-size: 2; }
+  .code-bottom { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; padding: 4px 12px 8px; }
+  .prev-col, .term { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .prev-col iframe { flex: 1; border: 0; background: #fff; }
+  .term { background: rgba(0,0,0,.45); }
+  .term pre { flex: 1; margin: 0; padding: 8px 10px; overflow: auto; font: 14px/1.45 "DejaVu Sans Mono", monospace; color: #cfe6d6; white-space: pre-wrap; }
+  .term .ph { color: #e0b15a; }
+
+  /* Modal overlays */
+  .modal-back { position: fixed; inset: 0; z-index: 70; background: rgba(5,5,8,.45); display: none; align-items: center; justify-content: center; }
+  .modal-back.open { display: flex; }
+  .modal { width: min(1100px, 86vw); max-height: 86vh; overflow: auto; background: rgba(10,11,15,.94); border: 1px solid rgba(248,245,238,.2); border-radius: 20px; box-shadow: 0 20px 70px rgba(0,0,0,.6); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; }
+  .grp { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #0e0f14; }
+  .grp h3 { margin: 0 0 8px; font-family: Fraunces, Georgia, serif; font-size: 21px; font-weight: 560; }
+  .grp.w3 h3 { color: var(--accent); } .grp.coddy h3 { color: var(--accent-2); }
+  .drill { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; background: #14151b; color: var(--text); border: 1px solid var(--line); border-radius: 10px; font: 600 17px Figtree, sans-serif; cursor: pointer; }
+  .drill:hover { border-color: var(--accent); }
+  .drill small { color: var(--muted); font-weight: 400; }
+  .modal .note { padding: 0 16px 14px; }
+
+
+  .week1 { margin: 14px 16px 0; border: 1px solid rgba(224,177,90,.45); border-radius: 14px; padding: 12px 14px; background: #0e0f14; }
+  .week1 h3 { margin: 0 0 4px; font-family: Fraunces, Georgia, serif; font-size: 21px; font-weight: 560; color: #e0b15a; }
+  .week1 .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .week1 .drill { margin: 0; }
+  .video-slot { border: 2px dashed rgba(248,245,238,.28); border-radius: 10px; padding: 9px 12px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; justify-content: center; }
+  .video-slot b { color: var(--text); font-size: 16px; }
+
+  /* Side panels */
+  .side { position: fixed; top: 0; right: 0; width: 33.333vw; height: 100vh; z-index: 65; background: rgba(8,9,13,.92); border-left: 1px solid rgba(248,245,238,.18);
+    transform: translateX(105%); transition: transform .25s ease; display: flex; flex-direction: column; }
+  .side.open { transform: translateX(0); }
+  .side .content { flex: 1; overflow: auto; padding: 14px 18px; }
+  .nb { display: flex; align-items: center; gap: 14px; width: 100%; margin: 0 0 12px; padding: 12px 14px; background: #121319; color: var(--text); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; text-align: left; font: inherit; }
+  .nb:hover { border-color: var(--accent-2); }
+  .nb .ico { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font: 700 20px Fraunces, Georgia, serif; color: #050508; flex: none; }
+  .nb b { display: block; font-size: 19px; } .nb span { color: var(--muted); font-size: 15px; }
+  .tutor-msg { margin-top: 6px; padding: 10px 12px; border: 1px dashed var(--accent-2); border-radius: 10px; color: var(--muted); font-size: 15px; }
+  .side label.f { display: block; color: var(--muted); font-size: 15px; margin: 10px 0 4px; }
+  .side input[type=text], .side select, .side textarea { width: 100%; background: #121319; color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font: 16px Figtree, sans-serif; }
+  .side textarea { min-height: 64px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips label { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; cursor: pointer; }
+  .chips input { accent-color: var(--accent); }
+  .side h3 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 14px 0 4px; color: var(--accent); font-weight: 560; }
+
+
+  .portfolio-caption { margin: 12px 22px 0; padding: 8px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: rgba(100,150,120,.10); color: var(--text); font-size: 15px; line-height: 1.35; }
+  .portfolio-caption b { color: var(--accent); font-weight: 650; margin-right: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand"><b>Willow &amp; Wren</b> · <span>Home Repair</span></div>
+      <div class="sub">Job board · This week <span class="demo-badge">Ops Cockpit · portfolio mock</span></div>
+    </div>
+    <div class="when">Mock business · placeholder jobs<br>Nothing goes to a customer without your yes</div>
+  </header>
+  <p class="portfolio-caption"><b>Portfolio mock</b>I'll make PWA UIs that can be fullscreen with custom keyboard shortcuts to create focus during productivity hours. Your hands can stay on the keyboard unless you need to use the mouse for navigation. <a href="./" style="color:#b4a0d2">All DTK demos</a></p>
+  <main>
+    <section class="done">
+      <h2>Done</h2>
+      <article>
+        <h3>Estimate sent · Mock job #1041</h3>
+        <p>Sent Monday morning with the scope of work and the service agreement.</p>
+      </article>
+      <article>
+        <h3>Parts picked up</h3>
+        <p>Supplies for this week’s jobs are on the truck.</p>
+      </article>
+      <article>
+        <h3>Customer follow-up call</h3>
+        <p>Confirmed the visit window for Thursday.</p>
+      </article>
+      <article>
+        <h3>Invoice paid · Mock job #1038</h3>
+        <p>Payment received and logged in the books.</p>
+      </article>
+    </section>
+    <section class="todo">
+      <h2>To do today</h2>
+      <article class="notice">
+        <h3><a href="ops-job-checklist-mock.html" id="open-runbook">Job checklist · Mock job #1043</a></h3>
+        <p>Checklist is ready. Open the title to read it. Three decisions need you:</p>
+        <ol>
+          <li>Schedule the visit for Thursday morning or Friday afternoon?</li>
+          <li>Quote the standard repair, or the upgraded parts option?</li>
+          <li>Include the seasonal maintenance offer with the estimate?</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Send estimate · Mock job #1044</h3>
+        <p>Finish the quote and send it for review before it goes out.</p>
+      </article>
+    </section>
+    <section class="wait">
+      <h2>Waiting on customers</h2>
+      <article>
+        <h3>Estimate approval · Mock job #1042</h3>
+        <p>Waiting for the customer to choose a repair option.</p>
+      </article>
+      <article>
+        <h3>Material choice</h3>
+        <p>Two options were sent. The customer decides.</p>
+      </article>
+      <article>
+        <h3>Signed agreement · Mock job #1043</h3>
+        <p>Waiting for the customer to review and sign.</p>
+      </article>
+    </section>
+    <section class="later">
+      <h2>Later</h2>
+      <article>
+        <h3>Bookkeeping review</h3>
+        <p>Reconcile this month’s invoices and receipts.</p>
+      </article>
+      <article>
+        <h3>Schedule follow-up visit</h3>
+        <p>After the customer approves the estimate.</p>
+      </article>
+      <article>
+        <h3>Close out job · Mock job #1041</h3>
+        <p>Send the final invoice once the customer is happy with the work.</p>
+      </article>
+    </section>
+  </main>
+  <footer>Willow &amp; Wren Home Repair · fictional business, placeholder text, and mock jobs for a portfolio sample. · <a href="./" style="color:#b4a0d2">All DTK demos</a></footer>
+
+  <aside id="reader" aria-label="Runbook">
+    <div class="bar"><span>Job checklist</span><button type="button" id="close-runbook">Close</button></div>
+    <iframe src="ops-job-checklist-mock.html" title="Mock job checklist"></iframe>
+  </aside>
+  <script>
+    const reader = document.getElementById('reader');
+    const openLink = document.getElementById('open-runbook');
+    const closeBtn = document.getElementById('close-runbook');
+    openLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      reader.classList.add('open');
+      document.body.classList.add('reading');
+    });
+    closeBtn.addEventListener('click', () => {
+      reader.classList.remove('open');
+      document.body.classList.remove('reading');
+    });
+  </script>
+
+  <div id="dock" aria-label="Ops Cockpit tools">
+    <span class="lbl">Ops Cockpit</span>
+    <button class="dbtn" data-open="editor">Editor<kbd>Super+Alt+E</kbd></button>
+    <span id="keylog">Last key: —</span>
+  </div>
+
+  <!-- Editor slide-up -->
+  <section id="editor-ov" aria-label="Editor">
+    <div class="ov-head">
+      <h2>Editor</h2>
+      <div class="tabs">
+        <button class="tab on" data-tab="md">Markdown notes</button>
+        <button class="tab" data-tab="code">Code · HTML / CSS / JS</button>
+      </div>
+      <span class="grow"></span>
+      <span class="hint" id="save-state">Markdown renders live as you type</span>
+      <label class="hint" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="live-toggle" checked> Live preview</label>
+      <button class="ov-btn" id="save-btn">Save <span class="hint">Ctrl+S</span></button>
+      <button class="ov-btn primary" id="export-btn">Export</button>
+      <button class="ov-btn" id="close-editor" data-close="editor">Close <span class="hint">Esc</span></button>
+    </div>
+    <div class="ov-body">
+      <div class="pane on" id="md-pane">
+        <div id="milk"></div>
+        <textarea id="md-fallback"></textarea>
+      </div>
+      <div class="pane" id="code-pane">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="code-top">
+            <div class="code-col"><label>HTML</label><textarea id="c-html" spellcheck="false"></textarea></div>
+            <div class="code-col"><label>CSS</label><textarea id="c-css" spellcheck="false"></textarea></div>
+            <div class="code-col"><label>JAVASCRIPT</label><textarea id="c-js" spellcheck="false"></textarea></div>
+          </div>
+          <div class="code-bottom">
+            <div class="prev-col"><label>PREVIEW <span id="prev-state" class="hint"></span></label><iframe id="preview" sandbox="allow-scripts" title="Live preview"></iframe></div>
+            <div class="term"><label>TERMINAL <span class="ph">· placeholder</span></label><pre>$ node --version
+  (terminal sandbox not wired in this demo)
+$ npm install
+  planned: in-page Node/npm/Git sandbox
+$ git status
+<span class="ph">_</span></pre></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ov-foot">
+      <span class="hint">Export downloads the file to this PC (Markdown notes as .md, code as a single .html page).</span>
+      <span class="grow"></span>
+      <span class="hint">Exports download to this PC.</span>
+    </div>
+  </section>
+
+  <script src="vendor/milkdown.iife.js"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const editorOv = $('editor-ov');
+    const keylog = $('keylog');
+    const state = { editor: false, tab: 'md' };
+
+    function syncDock() {
+      document.querySelectorAll('#dock .dbtn').forEach(b => b.classList.toggle('on', !!state[b.dataset.open]));
+    }
+    function closeAll(except) {
+      if (except !== 'editor' && state.editor) { state.editor = false; editorOv.classList.remove('open'); }
+    }
+    function open(name, force) {
+      const was = state[name];
+      closeAll(name);
+      const on = force === undefined ? !was : force;
+      state[name] = on;
+      if (name === 'editor') { editorOv.classList.toggle('open', on); if (on) ensureMilk(); }
+      syncDock();
+    }
+    document.querySelectorAll('#dock .dbtn').forEach(b => b.addEventListener('click', () => open(b.dataset.open)));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => open(b.dataset.close, false)));
+
+    // Keyboard: Super(Meta)+Alt+X, with Alt+X and Ctrl+Alt+X as fallbacks
+    const map = { e: 'editor' };
+    window.addEventListener('keydown', (e) => {
+      const k = (e.key || '').toLowerCase();
+      const code = (e.code || '').replace('Key', '').toLowerCase();
+      if (e.key === 'Escape') { closeAll(); syncDock(); return; }
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && k === 's' && state.editor) { e.preventDefault(); doSave(); return; }
+      if (!e.altKey) return;
+      const letter = map[k] ? k : (map[code] ? code : null);
+      if (!letter) return;
+      const combo = e.metaKey ? 'Super+Alt+' : (e.ctrlKey ? 'Ctrl+Alt+' : 'Alt+');
+      e.preventDefault();
+      keylog.textContent = 'Last key: ' + combo + letter.toUpperCase();
+      open(map[letter]);
+    }, true);
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+      $('md-pane').classList.toggle('on', tab === 'md');
+      $('code-pane').classList.toggle('on', tab === 'code');
+      $('save-state').textContent = tab === 'md' ? 'Markdown renders live as you type' : 'Preview updates live, or on Save / Ctrl+S';
+      if (tab === 'md') ensureMilk(); else renderPreview();
+    }
+
+    // Milkdown
+    const starterMd = [
+      '# Ops notes',
+      '',
+      'Sample notes for a fictional home repair business. This is **Milkdown**, a Markdown editor that renders as you type.',
+      '',
+      '## Today',
+      '',
+      '- [x] Open the editor with Super+Alt+E',
+      '- [ ] Write down decisions, follow-ups, and client notes',
+      '',
+      '| Shortcut | Opens |',
+      '| --- | --- |',
+      '| Super+Alt+E | Editor |',
+      '',
+      '> Tip: press Export to save these notes as a .md file.',
+      ''
+    ].join(String.fromCharCode(10));
+    let milk = null, milkStarting = false, mdText = starterMd;
+    async function ensureMilk() {
+      if (milk || milkStarting) return;
+      milkStarting = true;
+      try {
+        const M = window.MilkdownBundle;
+        if (!M) throw new Error('Milkdown bundle missing');
+        milk = await M.Editor.make()
+          .config((ctx) => {
+            ctx.set(M.rootCtx, $('milk'));
+            ctx.set(M.defaultValueCtx, mdText);
+            ctx.get(M.listenerCtx).markdownUpdated((ctx, md) => { mdText = md; });
+          })
+          .use(M.commonmark).use(M.gfm).use(M.history).use(M.listener).use(M.clipboard)
+          .create();
+      } catch (err) {
+        const fb = $('md-fallback');
+        $('milk').style.display = 'none';
+        fb.style.display = 'block';
+        fb.value = mdText;
+        fb.addEventListener('input', () => { mdText = fb.value; });
+        $('save-state').textContent = 'Milkdown did not load; plain Markdown source shown';
+      }
+      milkStarting = false;
+    }
+
+    // Code mode
+    $('c-html').value = `<main class="card">
+  <h1>Willow &amp; Wren Home Repair</h1>
+  <p>Live preview of HTML, CSS, and JavaScript.</p>
+  <button id="go">Click me</button>
+  <p id="out"></p>
+</main>`;
+    $('c-css').value = `body {
+  font-family: system-ui, sans-serif;
+  background: #f8f5ee;
+  color: #1d1d22;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+}
+.card {
+  border: 3px solid #649678;
+  border-radius: 16px;
+  padding: 20px 28px;
+}
+h1 { color: #649678; }
+button {
+  background: #b4a0d2;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 16px;
+}`;
+    $('c-js').value = `let n = 0;
+document.getElementById("go").addEventListener("click", () => {
+  n++;
+  document.getElementById("out").textContent = "Clicked " + n + " time" + (n === 1 ? "" : "s");
+});`;
+    function buildDoc() {
+      const SC = 'script';
+      return `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+${$('c-css').value}
+</style>
+</head>
+<body>
+${$('c-html').value}
+<${SC}>
+${$('c-js').value.replace(/<\/script/gi, '<\\/script')}
+</${SC}>
+</body>
+</html>`;
+    }
+    function renderPreview() {
+      $('preview').srcdoc = buildDoc();
+      $('prev-state').textContent = '· updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    }
+    let t = null;
+    ['c-html', 'c-css', 'c-js'].forEach(id => $(id).addEventListener('input', () => {
+      if (!$('live-toggle').checked) { $('prev-state').textContent = '· edited, press Save'; return; }
+      clearTimeout(t); t = setTimeout(renderPreview, 250);
+    }));
+    function doSave() {
+      if (state.tab === 'code') { renderPreview(); $('save-state').textContent = 'Saved · preview refreshed'; }
+      else { try { localStorage.setItem('dtk-demo-notes', mdText); } catch (e) {} $('save-state').textContent = 'Notes saved in this browser'; }
+    }
+    $('save-btn').addEventListener('click', doSave);
+
+    async function saveTurnIn(name, text) {
+      try {
+        return null;
+      } catch (e) { return null; }
+    }
+    function download(name, text, type) {
+      const blob = new Blob([text], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    const stamp = () => new Date().toISOString().slice(0, 10);
+    $('export-btn').addEventListener('click', async () => {
+      const md = state.tab === 'md';
+      const name = (md ? 'notes-' : 'code-preview-') + stamp() + (md ? '.md' : '.html');
+      const text = md ? mdText : buildDoc();
+      download(name, text, md ? 'text/markdown' : 'text/html');
+      const saved = await saveTurnIn(name, text);
+      $('save-state').textContent = 'Exported ' + name + (saved ? ' · saved' : ' · downloaded to this PC');
+    });
+
+    // Deep links: ?show=editor|code
+    const q = new URLSearchParams(location.search).get('show');
+    if (q) {
+      if (q === 'code') { open('editor', true); setTab('code'); }
+      else if (q === 'editor') open('editor', true);
+    }
+    window.dtkOps = { open, setTab, state };
+  })();
+  </script>
+
+</body>
+</html>

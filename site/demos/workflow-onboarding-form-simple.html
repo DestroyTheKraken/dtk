@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan your daily screen · workflow form</title>
+<!--
+  Reusable one-section-at-a-time form template (static, offline, no server).
+  To restyle: change the colors in :root.
+  To reuse for another form: edit the <section class="step"> blocks; the script counts them automatically.
+-->
+<style>
+  @font-face { font-family: Figtree; src: local("Figtree"), url("fonts/figtree.ttf"); font-weight: 300 800; }
+  @font-face { font-family: Fraunces; src: local("Fraunces"), url("fonts/fraunces.ttf"); font-weight: 300 800; }
+  :root {
+    --bg: #050508; --panel: #0d0d13; --panel2: #14141c; --line: #26262f;
+    --text: #f8f5ee; --muted: #a9a49b; --accent: #649678; --accent2: #b4a0d2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Figtree, "Segoe UI", system-ui, sans-serif; font-size: 18px; line-height: 1.5; }
+  h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 560; margin: 0; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; padding: 10px 20px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #06110a; font-weight: 650; }
+  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 8px 10px; font-size: 15px; }
+  button.ghost:hover { color: var(--text); }
+  button.small { padding: 4px 10px; font-size: 15px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  button[disabled] { opacity: .35; cursor: default; }
+
+  /* top progress tracker */
+  .top { border-bottom: 1px solid var(--line); padding: 16px 24px 14px; }
+  .top-in { max-width: 720px; margin: 0 auto; }
+  .top-row { display: flex; align-items: baseline; gap: 12px; }
+  .brand { font-family: Fraunces, Georgia, serif; font-size: 21px; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  .badge { font-size: 12px; color: var(--accent2); border: 1px solid var(--accent2); border-radius: 999px; padding: 0 9px; }
+  .spacer { flex: 1; }
+  .count { color: var(--muted); font-size: 15px; }
+  .track { display: flex; gap: 6px; margin-top: 12px; }
+  .track i { flex: 1; height: 6px; border-radius: 999px; background: var(--panel2); transition: background .2s; }
+  .track i.seen { background: rgba(100,150,120,.45); }
+  .track i.now { background: var(--accent); }
+
+  main { max-width: 720px; margin: 0 auto; padding: 34px 24px 60px; }
+  .lead { color: var(--muted); margin: 0 0 26px; font-size: 16px; }
+  section.step[hidden] { display: none; }
+  .kicker { color: var(--accent); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+  h2 { font-size: 30px; line-height: 1.2; }
+  .q { margin-top: 22px; }
+  .lbl { display: block; font-weight: 600; margin-bottom: 8px; }
+  .hint { color: var(--muted); font-weight: 400; font-size: 15px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { position: relative; }
+  .choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choices span { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); cursor: pointer; }
+  .choices input:checked + span { border-color: var(--accent); background: rgba(100,150,120,.22); }
+  .choices input:focus-visible + span { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  input[type=text], textarea { width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
+  textarea { min-height: 84px; resize: vertical; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .steps .row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .steps .n { color: var(--accent); width: 22px; text-align: right; }
+  .note { color: var(--muted); font-size: 15px; margin-top: 22px; }
+
+  .nav { display: flex; align-items: center; gap: 12px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .nav .spacer { flex: 1; }
+
+  /* summary */
+  .recap { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 6px 20px; }
+  .recap div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .recap div:last-child { border-bottom: 0; }
+  .recap dt, .recap .k { color: var(--muted); }
+  .recap .empty { color: #6f6b64; }
+  .send { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .status { color: var(--accent); min-height: 24px; margin-top: 10px; font-size: 15px; }
+  details { margin-top: 14px; color: var(--muted); }
+  summary { cursor: pointer; }
+  pre.brief { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 14px; color: var(--text); }
+
+  footer { max-width: 720px; margin: 0 auto; padding: 0 24px 30px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) {
+    h2 { font-size: 25px; }
+    .grid2, .recap div { grid-template-columns: 1fr; gap: 4px; }
+    .badge { display: none; }
+  }
+  @media print {
+    .top, .nav, .send, footer, details { display: none !important; }
+    body { background: #fff; color: #000; }
+    section.step { display: none !important; }
+    section.step.summary { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <div class="brand">Destroy the <b>Kraken</b></div>
+      <span class="badge">Form template · portfolio mock</span>
+      <div class="spacer"></div>
+      <div class="count" id="count">Step 1 of 7</div>
+    </div>
+    <div class="track" id="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"></div>
+  </div>
+</header>
+
+<main>
+  <p class="lead" id="lead">A few short questions to plan your daily screen. Skip anything you're not sure about.</p>
+
+  <form id="wf" autocomplete="off" novalidate>
+
+    <!-- Step 1 -->
+    <section class="step" data-title="About you">
+      <div class="kicker">About you</div>
+      <h2>Who is this screen for?</h2>
+      <div class="q">
+        <div class="choices" role="radiogroup" aria-label="Who is this screen for?">
+          <label><input type="radio" name="who" value="A family or household"><span>A family or household</span></label>
+          <label><input type="radio" name="who" value="A solo professional"><span>A solo professional</span></label>
+          <label><input type="radio" name="who" value="A small shop or service business"><span>A small shop or service business</span></label>
+          <label><input type="radio" name="who" value="A startup"><span>A startup</span></label>
+          <label><input type="radio" name="who" value="Something else"><span>Something else</span></label>
+        </div>
+      </div>
+      <div class="q grid2">
+        <div><label class="lbl" for="name">Business or household name</label><input type="text" id="name" name="name" placeholder="e.g. Willow &amp; Wren Home Repair"></div>
+        <div><label class="lbl" for="people">Who will use it?</label><input type="text" id="people" name="people" placeholder="e.g. just me, or me and 2 staff"></div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" data-title="Daily job" hidden>
+      <div class="kicker">Daily job</div>
+      <h2>What should this screen help you do each day?</h2>
+      <div class="q">
+        <div class="choices" role="radiogroup" aria-label="Daily job">
+          <label><input type="radio" name="jobPick" value="Tracking jobs or customers"><span>Tracking jobs or customers</span></label>
+          <label><input type="radio" name="jobPick" value="Estimates and invoices"><span>Estimates and invoices</span></label>
+          <label><input type="radio" name="jobPick" value="Appointments and bookings"><span>Appointments and bookings</span></label>
+          <label><input type="radio" name="jobPick" value="The family week: bills, appointments, chores"><span>The family week: bills, appointments, chores</span></label>
+          <label><input type="radio" name="jobPick" value="Projects and tasks"><span>Projects and tasks</span></label>
+          <label><input type="radio" name="jobPick" value="Something else"><span>Something else</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="lbl" for="job">In your own words <span class="hint">(optional)</span></label>
+        <textarea id="job" name="job" placeholder="e.g. See every repair job, where it is, and who I'm waiting on."></textarea></div>
+      <div class="q">
+        <span class="lbl">How do you keep track of it today?</span>
+        <div class="choices">
+          <label><input type="checkbox" name="today" value="Paper or a notebook"><span>Paper or a notebook</span></label>
+          <label><input type="checkbox" name="today" value="A whiteboard or fridge calendar"><span>Whiteboard or fridge calendar</span></label>
+          <label><input type="checkbox" name="today" value="A spreadsheet"><span>A spreadsheet</span></label>
+          <label><input type="checkbox" name="today" value="Texts or phone calls"><span>Texts or phone calls</span></label>
+          <label><input type="checkbox" name="today" value="Email"><span>Email</span></label>
+          <label><input type="checkbox" name="today" value="A calendar app"><span>A calendar app</span></label>
+          <label><input type="checkbox" name="today" value="Notion, Obsidian, or similar"><span>Notion, Obsidian, or similar</span></label>
+          <label><input type="checkbox" name="today" value="Mostly in my head"><span>Mostly in my head</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="lbl" for="todayPain">What's easy to lose track of?</label>
+        <textarea id="todayPain" name="todayPain" placeholder="e.g. I forget which customers haven't answered my estimate."></textarea></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" data-title="Steps" hidden>
+      <div class="kicker">Steps</div>
+      <h2>What are the steps, from start to done?</h2>
+      <div class="q">
+        <div class="steps" id="steps"></div>
+        <button type="button" class="small" id="addStep">+ Add a step</button>
+      </div>
+      <div class="q grid2">
+        <div><label class="lbl" for="waiting">What are you usually waiting on?</label><textarea id="waiting" name="waiting" placeholder="e.g. Approvals, parts, payment"></textarea></div>
+        <div><label class="lbl" for="done">What does "done" look like?</label><textarea id="done" name="done" placeholder="e.g. Work finished and invoice paid"></textarea></div>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step" data-title="Mornings" hidden>
+      <div class="kicker">Mornings</div>
+      <h2>What do you need to see first thing in the morning?</h2>
+      <div class="q">
+        <div class="choices">
+          <label><input type="checkbox" name="morning" value="Today's jobs or appointments"><span>Today's jobs or appointments</span></label>
+          <label><input type="checkbox" name="morning" value="What I'm waiting on"><span>What I'm waiting on</span></label>
+          <label><input type="checkbox" name="morning" value="What's overdue"><span>What's overdue</span></label>
+          <label><input type="checkbox" name="morning" value="Money owed to me or bills due"><span>Money owed or bills due</span></label>
+          <label><input type="checkbox" name="morning" value="The one next thing to do"><span>The one next thing to do</span></label>
+          <label><input type="checkbox" name="morning" value="Messages to answer"><span>Messages to answer</span></label>
+        </div>
+      </div>
+      <div class="q"><textarea id="morningText" name="morningText" aria-label="Anything else to see first thing" placeholder="Anything else? (optional)"></textarea></div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step" data-title="Daily updates" hidden>
+      <div class="kicker">Daily updates</div>
+      <h2>How should your screen stay up to date?</h2>
+      <div class="q"><label class="lbl" for="calendar">Which calendar do you use? <span class="hint">(optional)</span></label>
+        <input type="text" id="calendar" name="calendar" placeholder="e.g. Google Calendar, Outlook, Apple Calendar"></div>
+      <div class="q">
+        <span class="lbl">What else do you already use? <span class="hint">Pick any.</span></span>
+        <div class="choices">
+          <label><input type="checkbox" name="tools" value="Gmail or other email"><span>Gmail or other email</span></label>
+          <label><input type="checkbox" name="tools" value="Google Forms or another form tool"><span>A form tool</span></label>
+          <label><input type="checkbox" name="tools" value="A spreadsheet"><span>A spreadsheet</span></label>
+          <label><input type="checkbox" name="tools" value="Invoicing or accounting software"><span>Invoicing or accounting software</span></label>
+          <label><input type="checkbox" name="tools" value="A booking or scheduling app"><span>A booking app</span></label>
+          <label><input type="checkbox" name="tools" value="Text messages"><span>Text messages</span></label>
+          <label><input type="checkbox" name="tools" value="Nextcloud"><span>Nextcloud</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Who will keep it up to date?</span>
+        <div class="choices">
+          <label><input type="radio" name="updater" value="Me"><span>Me</span></label>
+          <label><input type="radio" name="updater" value="Someone in my household or on my team"><span>Someone in my household or team</span></label>
+          <label><input type="radio" name="updater" value="Several of us"><span>Several of us</span></label>
+          <label><input type="radio" name="updater" value="It should update itself from my calendar and tools"><span>It should update itself from my calendar and tools</span></label>
+        </div>
+      </div>
+      <p class="note">Please don't type any passwords here. Names of apps are enough.</p>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="step" data-title="Preferences" hidden>
+      <div class="kicker">Preferences</div>
+      <h2>How would you like to use it?</h2>
+      <div class="q">
+        <span class="lbl">Which devices?</span>
+        <div class="choices">
+          <label><input type="checkbox" name="devices" value="Desktop computer"><span>Desktop</span></label>
+          <label><input type="checkbox" name="devices" value="Laptop"><span>Laptop</span></label>
+          <label><input type="checkbox" name="devices" value="Tablet"><span>Tablet</span></label>
+          <label><input type="checkbox" name="devices" value="Phone"><span>Phone</span></label>
+          <label><input type="checkbox" name="devices" value="A wall-mounted or kitchen screen"><span>Wall or kitchen screen</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Keyboard or mouse?</span>
+        <div class="choices">
+          <label><input type="radio" name="input" value="Mostly keyboard, with shortcuts"><span>Mostly keyboard</span></label>
+          <label><input type="radio" name="input" value="Mostly mouse or touch"><span>Mostly mouse or touch</span></label>
+          <label><input type="radio" name="input" value="A mix of both"><span>A mix</span></label>
+          <label><input type="radio" name="input" value="Not sure yet"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Any look you'd like?</span>
+        <div class="choices">
+          <label><input type="checkbox" name="look" value="Light and bright"><span>Light</span></label>
+          <label><input type="checkbox" name="look" value="Dark"><span>Dark</span></label>
+          <label><input type="checkbox" name="look" value="My brand colors"><span>My brand colors</span></label>
+          <label><input type="checkbox" name="look" value="Large, easy-to-read text"><span>Large text</span></label>
+          <label><input type="checkbox" name="look" value="Show me a few options"><span>Show me a few options</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 7 -->
+    <section class="step" data-title="Goals" hidden>
+      <div class="kicker">Goals</div>
+      <h2>What would make this worth it for you?</h2>
+      <div class="q">
+        <span class="lbl">What would save you time, money, or effort?</span>
+        <div class="choices">
+          <label><input type="checkbox" name="saves" value="Less time looking for things"><span>Less time looking for things</span></label>
+          <label><input type="checkbox" name="saves" value="Fewer missed follow-ups"><span>Fewer missed follow-ups</span></label>
+          <label><input type="checkbox" name="saves" value="Getting paid faster"><span>Getting paid faster</span></label>
+          <label><input type="checkbox" name="saves" value="Fewer missed bills or appointments"><span>Fewer missed bills or appointments</span></label>
+          <label><input type="checkbox" name="saves" value="Less back-and-forth by phone or text"><span>Less back-and-forth</span></label>
+          <label><input type="checkbox" name="saves" value="Less stress or mental load"><span>Less stress</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Anything you don't want on the screen?</span>
+        <div class="choices">
+          <label><input type="checkbox" name="avoid" value="Pop-ups or notifications"><span>Pop-ups or notifications</span></label>
+          <label><input type="checkbox" name="avoid" value="Ads"><span>Ads</span></label>
+          <label><input type="checkbox" name="avoid" value="Clutter or too many buttons"><span>Clutter</span></label>
+          <label><input type="checkbox" name="avoid" value="Private details visible to others"><span>Private details visible to others</span></label>
+          <label><input type="checkbox" name="avoid" value="Accounts or logins I don't already have"><span>New accounts or logins</span></label>
+          <label><input type="checkbox" name="avoid" value="Monthly subscriptions"><span>Monthly subscriptions</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="lbl" for="notes">Anything else? <span class="hint">(optional)</span></label>
+        <textarea id="notes" name="notes" placeholder="Anything else you'd like Joshua to know."></textarea></div>
+      <div class="q grid2">
+        <div><label class="lbl" for="contactName">Your name <span class="hint">(optional)</span></label><input type="text" id="contactName" name="contactName"></div>
+        <div><label class="lbl" for="contactWay">Best way to reach you <span class="hint">(optional)</span></label><input type="text" id="contactWay" name="contactWay" placeholder="email or phone"></div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="step summary" data-title="Summary" hidden>
+      <div class="kicker">All done</div>
+      <h2>Here's your summary</h2>
+      <p class="note" style="margin-top:10px">Check it over, then download or copy it and send it to Joshua. We'll go over it together.</p>
+      <div class="recap" id="recap"></div>
+      <div class="send">
+        <button type="button" class="primary" id="dlBtn">Download my answers</button>
+        <button type="button" id="copyBtn">Copy my answers</button>
+        <button type="button" class="ghost" id="printBtn">Print</button>
+      </div>
+      <div class="status" id="status" role="status"></div>
+      <details id="briefBox"><summary>View the full brief</summary><pre class="brief" id="brief"></pre></details>
+    </section>
+  </form>
+
+  <div class="nav">
+    <button type="button" id="backBtn">Back</button>
+    <button type="button" class="ghost" id="clearBtn">Start over</button>
+    <div class="spacer"></div>
+    <button type="button" class="primary" id="nextBtn">Next</button>
+  </div>
+</main>
+
+<footer>Destroy the Kraken · workflow form template · fictional placeholder text for a portfolio sample. · <a href="./" style="color:#b4a0d2">All DTK demos</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "dtk-workflow-form-simple-v1";
+  var form = document.getElementById("wf");
+  var sections = Array.prototype.slice.call(form.querySelectorAll("section.step"));
+  var LAST = sections.length - 1;          // summary index
+  var QUESTIONS = LAST;                    // number of question steps
+  var stepsBox = document.getElementById("steps");
+  var track = document.getElementById("track");
+  var cur = 0;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function val(n) { var el = form.elements[n]; return el && typeof el.value === "string" ? el.value.trim() : ""; }
+  function radio(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ""; }
+  function checks(n) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function (e) { return e.value; }); }
+  function steps() { return Array.prototype.map.call(stepsBox.querySelectorAll("input"), function (e) { return e.value.trim(); }).filter(Boolean); }
+  function join(a) { return a.filter(Boolean).join(", "); }
+
+  // ---- steps editor ----
+  function addStep(t) {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<span class="n"></span><input type="text" aria-label="Step"><button type="button" class="small" data-del aria-label="Remove step">✕</button>';
+    row.querySelector("input").value = t || "";
+    stepsBox.appendChild(row);
+    renumber();
+  }
+  function renumber() { var eg = ["e.g. New request", "e.g. Estimate sent", "e.g. Scheduled"]; Array.prototype.forEach.call(stepsBox.children, function (r, i) { r.querySelector(".n").textContent = (i + 1) + "."; r.querySelector("input").placeholder = eg[i] || "Next step"; }); }
+  function resetSteps(list) { stepsBox.innerHTML = ""; ((list && list.length) ? list : ["", "", ""]).forEach(addStep); }
+  stepsBox.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    b.closest(".row").remove(); if (!stepsBox.children.length) addStep("");
+    renumber(); save();
+  });
+  document.getElementById("addStep").addEventListener("click", function () { addStep(""); var i = stepsBox.querySelectorAll("input"); i[i.length - 1].focus(); });
+
+  // ---- progress tracker ----
+  for (var k = 0; k <= LAST; k++) track.appendChild(document.createElement("i"));
+  function show(i, focus) {
+    cur = Math.max(0, Math.min(LAST, i));
+    sections.forEach(function (s, n) { s.hidden = n !== cur; });
+    Array.prototype.forEach.call(track.children, function (seg, n) {
+      seg.className = n < cur ? "seen" : (n === cur ? "now" : "");
+    });
+    var summary = cur === LAST;
+    document.getElementById("count").textContent = summary ? "Summary" : "Step " + (cur + 1) + " of " + QUESTIONS;
+    track.setAttribute("aria-valuenow", cur + 1);
+    track.setAttribute("aria-valuetext", summary ? "Summary" : "Step " + (cur + 1) + " of " + QUESTIONS);
+    document.getElementById("lead").hidden = cur !== 0;
+    document.getElementById("backBtn").disabled = cur === 0;
+    document.getElementById("nextBtn").hidden = summary;
+    document.getElementById("nextBtn").textContent = cur === QUESTIONS - 1 ? "See summary" : "Next";
+    if (summary) renderSummary();
+    try { sessionStorage.setItem(KEY + "-pos", cur); } catch (e) {}
+    if (focus) {
+      window.scrollTo(0, 0);
+      var h = sections[cur].querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+  }
+
+  // ---- summary + brief for Joshua ----
+  function model() {
+    var st = steps(), morning = checks("morning").slice();
+    if (val("morningText")) morning.push(val("morningText"));
+    var nextIdx = -1;
+    [/wait|pending/i, /approv|follow/i, /sent/i].forEach(function (re) { st.forEach(function (s, i) { if (nextIdx < 0 && re.test(s)) nextIdx = i; }); });
+    if (nextIdx < 0) nextIdx = st.length > 1 ? 1 : (st.length ? 0 : -1);
+    return { st: st, morning: morning, nextIdx: nextIdx };
+  }
+  function recapRows() {
+    return [
+      ["For", join([radio("who"), val("name"), val("people")])],
+      ["Daily job", join([radio("jobPick"), val("job")])],
+      ["Tracked today", join(checks("today").concat(val("todayPain")))],
+      ["Steps", steps().join(" → ")],
+      ["Waiting on / done", join([val("waiting"), val("done")])],
+      ["First thing", join(model().morning)],
+      ["Calendar and tools", join([val("calendar")].concat(checks("tools"), radio("updater") ? ["updated by: " + radio("updater")] : []))],
+      ["Devices and look", join(checks("devices").concat(radio("input"), checks("look")))],
+      ["Goals", join(checks("saves"))],
+      ["Leave off", join(checks("avoid"))],
+      ["Notes", join([val("notes"), val("contactName"), val("contactWay")])]
+    ];
+  }
+  function renderSummary() {
+    document.getElementById("recap").innerHTML = recapRows().map(function (r) {
+      return '<div><span class="k">' + esc(r[0]) + '</span><span' + (r[1] ? "" : ' class="empty"') + '>' + (r[1] ? esc(r[1]) : "Skipped") + "</span></div>";
+    }).join("");
+    document.getElementById("brief").textContent = briefText();
+  }
+  function line(label, v) { return label + ": " + (v && v.length ? v : "(skipped)"); }
+  function briefText() {
+    var m = model(), L = [], st = m.st;
+    L.push("WORKFLOW BRIEF: " + (val("name") || "Untitled"));
+    L.push("A first wireframe for a custom daily screen");
+    L.push("");
+    L.push("1. Who it's for");
+    L.push("   " + line("Type", radio("who")));
+    L.push("   " + line("Name", val("name")));
+    L.push("   " + line("Who uses it", val("people")));
+    L.push("");
+    L.push("2. The one daily job");
+    L.push("   " + line("Category", radio("jobPick")));
+    L.push("   " + line("In their words", val("job")));
+    L.push("");
+    L.push("3. How it's tracked today");
+    L.push("   " + line("Tools used now", join(checks("today"))));
+    L.push("   " + line("What's hard", val("todayPain")));
+    L.push("");
+    L.push("4. Steps, start to done");
+    if (st.length) st.forEach(function (s, i) { L.push("   " + (i + 1) + ". " + s); }); else L.push("   (skipped)");
+    L.push("   " + line("Waiting on", val("waiting")));
+    L.push("   " + line("Done means", val("done")));
+    L.push("");
+    L.push("5. First thing in the morning");
+    L.push("   " + (m.morning.length ? join(m.morning) : "(skipped)"));
+    L.push("");
+    L.push("6. Calendar, tools, and daily updates");
+    L.push("   " + line("Calendar", val("calendar")));
+    L.push("   " + line("Other tools", join(checks("tools"))));
+    L.push("   " + line("Updated by", radio("updater")));
+    L.push("");
+    L.push("7. How it should work on screen");
+    L.push("   " + line("Devices", join(checks("devices"))));
+    L.push("   " + line("Keyboard or mouse", radio("input")));
+    L.push("   " + line("Look", join(checks("look"))));
+    L.push("");
+    L.push("8. Goals and what to leave off");
+    L.push("   " + line("Would save time, money, or effort", join(checks("saves"))));
+    L.push("   " + line("Leave off", join(checks("avoid"))));
+    if (val("notes")) L.push("   Notes: " + val("notes"));
+    if (val("contactName") || val("contactWay")) L.push("   Contact: " + join([val("contactName"), val("contactWay")]).replace(", ", " · "));
+    L.push("");
+    L.push("---- WIREFRAME OUTLINE ----");
+    var job = val("job") || radio("jobPick");
+    L.push("Header: " + (val("name") || "Your screen") + (job ? " · " + job : ""));
+    L.push("Top zone (morning view): " + (m.morning.length ? join(m.morning) : "(to decide)"));
+    var nx = "";
+    if (st.length) { var s = st[m.nextIdx]; nx = val("waiting") ? 'Check "' + s + '": ' + val("waiting") : 'Move the next item on from "' + s + '"'; }
+    L.push("Next step: " + (nx || "(to decide)"));
+    if (st.length) {
+      L.push("Main area (left-to-right columns):");
+      st.forEach(function (s, i) { L.push("   [" + (i + 1) + "] " + s + (i === st.length - 1 && st.length > 1 ? "  (done" + (val("done") ? ": " + val("done") : "") + ")" : "")); });
+    } else L.push("Main area: (no steps given)");
+    L.push("Waiting zone: " + (val("waiting") || "(to decide)"));
+    var feed = join([val("calendar")].concat(checks("tools")));
+    L.push("Daily feed: " + (feed ? "from " + feed : "(to decide)") + (radio("updater") ? " · updated by " + radio("updater") : ""));
+    L.push("Opens on: " + (join(checks("devices").concat(radio("input"))) || "(to decide)"));
+    L.push("Leave off: " + (join(checks("avoid")) || "(nothing listed)"));
+    return L.join("\n");
+  }
+
+  // ---- persistence (stays in this browser) ----
+  function save() {
+    try {
+      var data = { fields: {}, steps: Array.prototype.map.call(stepsBox.querySelectorAll("input"), function (e) { return e.value; }) };
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.closest("#steps")) return;
+        if (el.type === "radio" || el.type === "checkbox") { if (el.checked) (data.fields[el.name] = data.fields[el.name] || []).push(el.value); }
+        else data.fields[el.name] = el.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY); if (!raw) return false;
+      var d = JSON.parse(raw);
+      Object.keys(d.fields || {}).forEach(function (n) {
+        form.querySelectorAll('[name="' + n + '"]').forEach(function (el) {
+          var v = d.fields[n];
+          if (el.type === "radio" || el.type === "checkbox") el.checked = Array.isArray(v) && v.indexOf(el.value) >= 0;
+          else if (typeof v === "string") el.value = v;
+        });
+      });
+      resetSteps(d.steps);
+      return true;
+    } catch (e) { return false; }
+  }
+  form.addEventListener("input", save);
+  form.addEventListener("change", save);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type === "text" && !e.target.closest("#steps")) { e.preventDefault(); if (cur < LAST) show(cur + 1, true); }
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", function () { show(cur + 1, true); });
+  document.getElementById("backBtn").addEventListener("click", function () { show(cur - 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (!e.altKey) return;
+    if (e.key === "ArrowRight" && cur < LAST) { e.preventDefault(); show(cur + 1, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1, true); }
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    if (!confirm("Clear all answers and start over?")) return;
+    form.reset(); resetSteps(); try { localStorage.removeItem(KEY); } catch (e) {}
+    document.getElementById("status").textContent = ""; show(0, true);
+  });
+
+  // ---- copy / download / print ----
+  function status(t) { document.getElementById("status").textContent = t; }
+  function fileName() { return "workflow-brief-" + (val("name") || "answers").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".txt"; }
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = briefText();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      if (ok) { status("Copied. Paste it into an email to Joshua."); return; }
+      document.getElementById("briefBox").open = true;
+      var pre = document.getElementById("brief"), rg = document.createRange(); rg.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+      status("The brief is selected below. Press Ctrl+C (Cmd+C on Mac) to copy it.");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { status("Copied. Paste it into an email to Joshua."); }, fallback);
+    else fallback();
+  });
+  document.getElementById("dlBtn").addEventListener("click", function () {
+    var blob = new Blob([briefText()], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    status("Downloaded " + fileName() + ". Attach it to an email to Joshua.");
+  });
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+  if (!load()) resetSteps();
+  var pos = 0; try { pos = parseInt(sessionStorage.getItem(KEY + "-pos") || "0", 10) || 0; } catch (e) {}
+  show(pos, false);
+})();
+</script>
+</body>
+</html>
