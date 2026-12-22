@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demos · Destroy the Kraken</title>
+  <meta name="description" content="Sample websites and portfolio mocks from Destroy the Kraken, a veteran-owned IT business in Omak, WA. Demos only." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#649678" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Same theme choice as the demo pages, saved in the browser.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("dtk-demo-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    <strong>Demo, not a real business.</strong>
+    The businesses shown in these demos are made up. Nothing here can be ordered or paid for.
+  </div>
+
+  <header class="site-header">
+    <a class="logo demos-logo" href="https://www.destroythekraken.com/" aria-label="Destroy the Kraken home">
+      <span class="logo-text">Destroy the <em>Kraken</em> <small>Demos</small></span>
+    </a>
+    <nav aria-label="Demos page sections">
+      <a href="#demos">Demos</a>
+      <a href="#videos">How-to videos</a>
+      <a href="#where">Where demos live</a>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      <span class="theme-label">Dark theme</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="demos-hero">
+      <p class="eyebrow">Destroy the Kraken &middot; Veteran-owned &middot; Omak, WA</p>
+      <h1>See what we can build</h1>
+      <p>Sample websites and portfolio mocks you can click through. The businesses and students shown here are made up. How-to videos and more demos will be added here over time.</p>
+    </section>
+
+    <!-- Demos -->
+    <section id="demos" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Demos</p>
+        <h2>Sample websites</h2>
+      </div>
+      <ul class="demo-cards">
+        <li class="demo-card">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 400 220">
+              <rect width="400" height="220" fill="#efe7f6"/>
+              <circle cx="330" cy="50" r="30" fill="#d9cbea"/>
+              <rect x="40" y="165" width="320" height="12" rx="6" fill="#649678"/>
+              <rect x="80" y="80" width="150" height="85" rx="4" fill="#f3e2c4" stroke="#c98a45" stroke-width="3"/>
+              <rect x="150" y="118" width="30" height="47" rx="3" fill="#649678"/>
+              <rect x="94" y="100" width="44" height="34" rx="3" fill="#d9cbea" stroke="#b4a0d2" stroke-width="3"/>
+              <rect x="190" y="100" width="26" height="34" rx="3" fill="#d9cbea" stroke="#b4a0d2" stroke-width="3"/>
+              <path d="M70 60h170l-10 20H80z" fill="#b4a0d2"/>
+              <path d="M255 118h62l6 47h-74z" fill="#e0a960"/>
+              <path d="M273 118v-9c0-14 26-14 26 0v9" fill="none" stroke="#a86f33" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="pill live">Available</span>
+          <h3>Omak Small Business</h3>
+          <p>A made-up local small business storefront with products and services, order requests paid at pickup or delivery, a light/dark theme toggle, and à la carte add-ons.</p>
+          <a class="btn btn-primary" href="juniper-thyme/">Open the demo</a>
+        </li>
+        <li class="demo-card">
+          <span class="pill live">Available</span>
+          <h3>Willow &amp; Wren Home Repair</h3>
+          <p>A fictional home-repair ops board with placeholder jobs, a job checklist, and a notes editor. Nothing here is a real customer or a live business system.</p>
+          <a class="btn btn-primary" href="ops-cockpit-mock.html">Open the demo</a>
+        </li>
+        <li class="demo-card">
+          <span class="pill live">Available</span>
+          <h3>AideLMS learning dashboard</h3>
+          <p>A sample student learning board with placeholder lessons, drills, and a notes editor. The student and course content are fictional.</p>
+          <a class="btn btn-primary" href="aidelms-learning-mock.html">Open the demo</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Videos -->
+    <section id="videos" class="section section-tint">
+      <div class="section-head">
+        <p class="eyebrow">How-to videos</p>
+        <h2>Watch how it's done</h2>
+        <p>Short walkthroughs and tutorials will go here once they're recorded and approved.</p>
+      </div>
+      <ul class="demo-cards">
+        <li class="demo-card placeholder">
+          <span class="pill">Coming later</span>
+          <h3>Video slot</h3>
+          <p>A how-to video can be embedded or linked here.</p>
+        </li>
+        <li class="demo-card placeholder">
+          <span class="pill">Coming later</span>
+          <h3>Video slot</h3>
+          <p>A how-to video can be embedded or linked here.</p>
+        </li>
+        <li class="demo-card placeholder">
+          <span class="pill">Coming later</span>
+          <h3>Video slot</h3>
+          <p>A how-to video can be embedded or linked here.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Where demos live: B and C are planned only; no links, because neither address is set up. -->
+    <section id="where" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Where demos live</p>
+        <h2>One home, with room to grow</h2>
+      </div>
+      <ul class="where">
+        <li>
+          <span class="opt">A</span>
+          <div><strong>This page</strong> on the main DTK website: <code>www.destroythekraken.com/demos</code><p>The starting home for demos and videos.</p></div>
+          <span class="status">This page</span>
+        </li>
+        <li>
+          <span class="opt">B</span>
+          <div><strong>Separate demo subdomain:</strong> <code>demo.destroythekraken.com</code><p>For future products and videos that should feel like their own site.</p></div>
+          <span class="status later">Coming later, not set up</span>
+        </li>
+        <li>
+          <span class="opt">C</span>
+          <div><strong>Cloudflare Pages address</strong> (a free <code>*.pages.dev</code> address)<p>For future products and videos kept separate from the main site.</p></div>
+          <span class="status later">Coming later, not set up</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- DTK call to action -->
+    <section class="section dtk-credit">
+      <div class="dtk-card">
+        <p class="eyebrow dtk-eyebrow">Destroy the Kraken</p>
+        <h2>Want a site like this for your business?</h2>
+        <p>Destroy the Kraken builds simple websites for local businesses, with à la carte add-ons if you want them, set up so you own and control your accounts. Hours: by appointment only.</p>
+        <a class="btn btn-dtk" href="https://www.destroythekraken.com/contact">Contact Destroy the Kraken</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Demo, not a real business</strong></p>
+    <p><a href="https://www.destroythekraken.com/">Destroy the Kraken</a> &middot; Omak, WA &middot; By appointment only</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function paint() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.querySelector(".theme-label").textContent = dark ? "Light theme" : "Dark theme";
+        btn.querySelector(".theme-icon").innerHTML = dark ? "&#9728;" : "&#9790;";
+      }
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("dtk-demo-theme", next); } catch (e) {}
+        paint();
+      });
+      paint();
+    })();
+  </script>
+</body>
+</html>

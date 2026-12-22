@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omak Small Business · Sample Storefront (Demo) by Destroy the Kraken</title>
+  <meta name="description" content="A sample small business storefront built by Destroy the Kraken to show what a local Okanogan County business website can look like. Demo only. The business is fictional." />
+  <!-- Demo pages stay out of search results so nobody mistakes the sample business for a real one. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#649678" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>
+    // Pick the theme before the page draws: saved choice first, otherwise the device setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("dtk-demo-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Demo banner: always visible at the top -->
+  <div class="demo-banner" role="note">
+    <strong>Demo, not a real business.</strong>
+    Omak Small Business is made up. Nothing on this page can be ordered or paid for.
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Omak Small Business home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#efe7f6" stroke="#649678" stroke-width="2"/>
+        <path d="M12 20l3-7h18l3 7z" fill="#b4a0d2"/>
+        <path d="M12 20c0 2.5 4 2.5 4 0 0 2.5 4 2.5 4 0 0 2.5 4 2.5 4 0 0 2.5 4 2.5 4 0 0 2.5 4 2.5 4 0 0 2.5 4 2.5 4 0" fill="none" stroke="#b4a0d2" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="14" y="22" width="20" height="14" rx="1" fill="#f3e2c4" stroke="#c98a45" stroke-width="1.5"/>
+        <rect x="21" y="27" width="6" height="9" fill="#649678"/>
+        <rect x="16" y="25" width="4" height="4" fill="#d9cbea"/>
+        <rect x="28" y="25" width="4" height="4" fill="#d9cbea"/>
+      </svg>
+      <span class="logo-text">Omak Small <small>Business</small></span>
+    </a>
+    <nav aria-label="Business sections">
+      <a href="#menu">Products &amp; services</a>
+      <a href="#how">How ordering works</a>
+      <a href="#order">Request an order</a>
+      <a href="#visit">Visit</a>
+      <a href="#addons">Add-ons</a>
+    </nav>
+    <!-- Dark/light toggle: one of the optional features a client site can include -->
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      <span class="theme-label">Dark theme</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Local products &amp; services · Sample Town</p>
+        <h1>Your local business, ready when you are.</h1>
+        <p class="lead">Products, services, and custom orders from a friendly neighborhood business. Send an order request, and we'll confirm a pickup, delivery, or appointment time with you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">Request an order</a>
+          <a class="btn btn-ghost" href="#menu">See products &amp; services</a>
+        </div>
+        <p class="pay-note"><strong>Pay at pickup or delivery.</strong> No card payment is taken on this website.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Drawn illustration, no photos, so no client's photos can ever appear here -->
+        <svg viewBox="0 0 400 320">
+          <rect x="0" y="0" width="400" height="320" rx="24" fill="#efe7f6"/>
+          <circle cx="320" cy="70" r="40" fill="#d9cbea"/>
+          <rect x="40" y="230" width="320" height="14" rx="7" fill="#649678"/>
+          <g>
+            <!-- Small storefront -->
+            <rect x="70" y="120" width="170" height="110" rx="4" fill="#f3e2c4" stroke="#c98a45" stroke-width="3"/>
+            <rect x="150" y="170" width="34" height="60" rx="3" fill="#649678"/>
+            <circle cx="178" cy="201" r="2.5" fill="#f6dfb8"/>
+            <rect x="86" y="150" width="50" height="40" rx="3" fill="#d9cbea" stroke="#b4a0d2" stroke-width="3"/>
+            <rect x="196" y="150" width="30" height="40" rx="3" fill="#d9cbea" stroke="#b4a0d2" stroke-width="3"/>
+            <rect x="96" y="96" width="118" height="18" rx="3" fill="#b4a0d2"/>
+            <path d="M60 98h190l-12 24H72z" fill="#b4a0d2"/>
+            <path d="M72 122c0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0 0 9 14 9 14 0" fill="none" stroke="#b4a0d2" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g>
+            <!-- Shopping bag -->
+            <path d="M262 165h78l8 65h-94z" fill="#e0a960"/>
+            <path d="M285 165v-12c0-18 32-18 32 0v12" fill="none" stroke="#a86f33" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g>
+            <!-- Parcel -->
+            <rect x="300" y="196" width="52" height="34" rx="4" fill="#c98a45"/>
+            <path d="M326 196v34" stroke="#f6dfb8" stroke-width="4"/>
+          </g>
+          <g fill="#649678">
+            <!-- Pine trees, a nod to the Okanogan highlands -->
+            <path d="M58 96l14-30 14 30z"/>
+            <path d="M60 112l12-24 12 24z"/>
+            <rect x="70" y="112" width="4" height="8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Products & services -->
+    <section id="menu" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Products &amp; services</p>
+        <h2>What we offer</h2>
+        <p>Sample items and prices. A real business's list would be easy to update here.</p>
+      </div>
+      <ul class="menu-grid">
+        <li class="item">
+          <span class="tag">Product</span>
+          <h3>Your Product</h3>
+          <p>A sample product, with a short description of what makes it great.</p>
+          <p class="price">$8</p>
+        </li>
+        <li class="item">
+          <span class="tag">Product</span>
+          <h3>Your Best Seller</h3>
+          <p>The item your customers come back for, front and center.</p>
+          <p class="price">$10</p>
+        </li>
+        <li class="item">
+          <span class="tag">Service</span>
+          <h3>Your Service (1 hour)</h3>
+          <p>A sample service, booked by request and confirmed with you.</p>
+          <p class="price">$14</p>
+        </li>
+        <li class="item">
+          <span class="tag">Service</span>
+          <h3>Your Appointment</h3>
+          <p>Pick a day that works, and the business confirms the time.</p>
+          <p class="price">$15</p>
+        </li>
+        <li class="item">
+          <span class="tag">Bundle</span>
+          <h3>Your Bundle</h3>
+          <p>A few products or services offered together.</p>
+          <p class="price">$12</p>
+        </li>
+        <li class="item">
+          <span class="tag">Custom · 3 days' notice</span>
+          <h3>Your Custom Order</h3>
+          <p>Something made or arranged just for the customer.</p>
+          <p class="price">$38</p>
+        </li>
+</ul>
+    </section>
+
+    <!-- How ordering works -->
+    <section id="how" class="section section-tint">
+      <div class="section-head">
+        <p class="eyebrow">How ordering works</p>
+        <h2>Three simple steps</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><h3>Send a request</h3><p>Pick your items and a day that works for you in the form below.</p></li>
+        <li><span class="step-num">2</span><h3>We confirm</h3><p>We reply to confirm your order, the total, and a pickup or delivery time.</p></li>
+        <li><span class="step-num">3</span><h3>Pay in person</h3><p>Pay when you pick up or when your order is delivered. Nothing is charged online.</p></li>
+      </ol>
+    </section>
+
+    <!-- Order request form -->
+    <section id="order" class="section">
+      <div class="order-wrap">
+        <div class="section-head left">
+          <p class="eyebrow">Order request</p>
+          <h2>Request an order</h2>
+          <p>This is a request, not a purchase. We'll confirm before anything is prepared.</p>
+          <p class="pay-note"><strong>Payment is made in person</strong> at pickup or delivery.</p>
+        </div>
+
+        <!-- Demo form: it has no action and no server, and the script below only shows a message. -->
+        <form id="order-form" class="order-form" novalidate>
+          <fieldset>
+            <legend>Your details</legend>
+            <label>Name
+              <input type="text" name="name" autocomplete="off" placeholder="Your name" />
+            </label>
+            <label>Phone or email
+              <input type="text" name="contact" autocomplete="off" placeholder="So we can confirm with you" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>What would you like?</legend>
+            <div class="qty-list">
+              <label>Your Product <span>$8</span><input type="number" name="product" min="0" value="0" /></label>
+              <label>Your Best Seller <span>$10</span><input type="number" name="best-seller" min="0" value="0" /></label>
+              <label>Your Service (1 hour) <span>$14</span><input type="number" name="service" min="0" value="0" /></label>
+              <label>Your Appointment <span>$15</span><input type="number" name="appointment" min="0" value="0" /></label>
+              <label>Your Bundle <span>$12</span><input type="number" name="bundle" min="0" value="0" /></label>
+              <label>Your Custom Order <span>$38</span><input type="number" name="custom" min="0" value="0" /></label>
+</div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Pickup or delivery</legend>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="method" value="pickup" checked /> Pickup</label>
+              <label class="radio"><input type="radio" name="method" value="delivery" /> Local delivery</label>
+            </div>
+            <label>Preferred day
+              <input type="date" name="day" />
+            </label>
+            <label>Notes (special requests, details, etc.)
+              <textarea name="notes" rows="3" placeholder="Optional"></textarea>
+            </label>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-block">Send order request (demo)</button>
+          <p class="form-fineprint">Demo form: nothing you type here is sent or saved.</p>
+          <p id="demo-result" class="demo-result" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section id="visit" class="section section-tint">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2>Pickup &amp; delivery</h2>
+          <p><strong>Pickup:</strong> Sample Town farmers market stand, Saturdays 9 AM to 1 PM, or by arrangement.</p>
+          <p><strong>Local delivery:</strong> Fridays, within Sample Town, for orders of $25 or more.</p>
+          <p><strong>Payment:</strong> cash, card, or mobile pay, in person only.</p>
+        </div>
+        <div class="visit-card">
+          <h3>Questions?</h3>
+          <p>Call or text (555) 010-0199<br />hello@example.com</p>
+          <p class="fineprint">Placeholder contact details (555 numbers and example.com are reserved for examples).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A la carte add-ons: DTK's optional extras, shown as a demo "builder". Nothing is sent or bought. -->
+    <section id="addons" class="section">
+      <div class="section-head">
+        <p class="eyebrow">For the business owner &middot; Destroy the Kraken</p>
+        <h2>Build your site à la carte</h2>
+        <p>Start with a simple site like this one, then add only what you need. Tick the add-ons you're curious about to see your list. This is a demo, so nothing is ordered or charged.</p>
+      </div>
+      <div class="builder">
+        <ul class="addon-grid">
+          <li class="addon">
+            <label class="addon-pick"><input type="checkbox" name="addon" value="Payment connections" /> <span>Payment connections</span></label>
+            <p>Link to a payment service you already use, if online payment fits your business and any rules that apply to it.</p>
+            <p class="addon-price">[PRICE] &middot; Ask for a quote</p>
+          </li>
+          <li class="addon">
+            <label class="addon-pick"><input type="checkbox" name="addon" value="Online store" /> <span>Online store</span></label>
+            <p>Product pages with pictures, descriptions, and prices, so customers can browse everything you sell.</p>
+            <p class="addon-price">[PRICE] &middot; Ask for a quote</p>
+          </li>
+          <li class="addon">
+            <label class="addon-pick"><input type="checkbox" name="addon" value="Blog" /> <span>Blog</span></label>
+            <p>Share news, seasonal specials, and stories, and keep it easy to post updates yourself.</p>
+            <p class="addon-price">[PRICE] &middot; Ask for a quote</p>
+          </li>
+          <li class="addon">
+            <label class="addon-pick"><input type="checkbox" name="addon" value="Email and forms" /> <span>Email and forms</span></label>
+            <p>Contact and order-request forms that reach your inbox, plus an email address at your own domain.</p>
+            <p class="addon-price">[PRICE] &middot; Ask for a quote</p>
+          </li>
+          <li class="addon">
+            <label class="addon-pick"><input type="checkbox" name="addon" value="Secure login" /> <span>Secure login</span></label>
+            <p>A password-protected area, for example for staff pages, wholesale customers, or members.</p>
+            <p class="addon-price">[PRICE] &middot; Ask for a quote</p>
+          </li>
+        </ul>
+        <div class="builder-summary" aria-live="polite">
+          <h3>Your à la carte list</h3>
+          <p id="addon-summary">No add-ons picked yet. Tick any that interest you (up to 5).</p>
+          <p class="fineprint">Prices are placeholders until Destroy the Kraken sets them. Online ordering on this demo stays an order request with payment at pickup or delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built by DTK -->
+    <section class="section dtk-credit">
+      <div class="dtk-card">
+        <p class="eyebrow dtk-eyebrow">Sample storefront by Destroy the Kraken</p>
+        <h2>Want a site like this for your business?</h2>
+        <p>Destroy the Kraken builds simple websites and online order-request pages for local businesses, set up so you own and control your accounts. Add extras à la carte, only if you want them. Hours: by appointment only.</p>
+        <p><a class="dtk-back" href="../">&larr; Back to all DTK demos</a></p>
+        <a class="btn btn-dtk" href="https://www.destroythekraken.com/contact">Contact Destroy the Kraken</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Omak Small Business · <strong>Demo, not a real business</strong></p>
+    <p>Site by <a href="https://www.destroythekraken.com/">Destroy the Kraken</a> · Omak, WA · By appointment only</p>
+  </footer>
+
+  <script>
+    // Dark/light toggle
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function paint() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.querySelector(".theme-label").textContent = dark ? "Light theme" : "Dark theme";
+        btn.querySelector(".theme-icon").innerHTML = dark ? "&#9728;" : "&#9790;";
+      }
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("dtk-demo-theme", next); } catch (e) {}
+        paint();
+      });
+      paint();
+    })();
+
+    // A la carte list: only updates the summary on this page; nothing is sent.
+    (function () {
+      var boxes = document.querySelectorAll('input[name="addon"]');
+      var out = document.getElementById("addon-summary");
+      boxes.forEach(function (b) {
+        b.addEventListener("change", function () {
+          var picked = Array.prototype.filter.call(boxes, function (x) { return x.checked; })
+            .map(function (x) { return x.value; });
+          out.textContent = picked.length
+            ? "Picked (" + picked.length + " of 5): " + picked.join(", ") + ". Ask for a quote: [PRICE]."
+            : "No add-ons picked yet. Tick any that interest you (up to 5).";
+        });
+      });
+    })();
+
+    // Demo only: stop the form from going anywhere and show a message instead.
+    document.getElementById("order-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var result = document.getElementById("demo-result");
+      result.textContent = "This is a demo, so your request was not sent. On a real site, this request would go to the business owner, who confirms the order, and payment happens in person at pickup or delivery.";
+      result.hidden = false;
+    });
+  </script>
+</body>
+</html>
