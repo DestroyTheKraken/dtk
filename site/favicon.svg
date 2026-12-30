@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="298" viewBox="0 0 298 298" role="img" aria-label="Destroy the Kraken icon">
+  <title>Destroy the Kraken icon</title>
+  <g>
+    <g transform="translate(21 22.5)">
+    <path d="M 66.82 132.76 A 77 77 0 1 1 189.18 132.76 A 49 49 0 1 1 173.11 212.4 A 48 48 0 0 1 82.89 212.4 A 49 49 0 1 1 66.82 132.76 Z M 64.5 177 A 18.5 18.5 0 1 1 27.5 177 A 18.5 18.5 0 1 1 64.5 177 Z M 228.5 177 A 18.5 18.5 0 1 1 191.5 177 A 18.5 18.5 0 1 1 228.5 177 Z M 147.5 196 A 19.5 19.5 0 1 1 108.5 196 A 19.5 19.5 0 1 1 147.5 196 Z" fill="#A78BFA" fill-rule="evenodd" stroke="#2DD4BF" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 82.89 212.4 A 48 48 0 0 1 80.73 187.66 M 173.11 212.4 A 48 48 0 0 0 175.27 187.66" fill="none" stroke="#2DD4BF" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M 80 84 L 111 95" fill="none" stroke="#0B0F1A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 176 84 L 145 95" fill="none" stroke="#0B0F1A" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="97" cy="113" rx="12" ry="15" fill="#0B0F1A"/>
+    <circle cx="93" cy="108" r="4.25" fill="#F5EFE3"/>
+    <ellipse cx="159" cy="113" rx="12" ry="15" fill="#0B0F1A"/>
+    <circle cx="155" cy="108" r="4.25" fill="#F5EFE3"/>
+    <path d="M 110 139 Q 126 146 146 132" fill="none" stroke="#0B0F1A" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
