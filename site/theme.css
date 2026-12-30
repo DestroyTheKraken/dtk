@@ -74,6 +74,57 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Subtle page textures. Switch with html.texture-1 / .texture-2 / .texture-3
+   or --texture-image. Default is option 1. Lite mode and Save-Data drop it. */
+html {
+  --texture-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.118 0 0 0 0 0.165 0 0 0 0 0.290 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --texture-size: 160px 160px;
+  --texture-repeat: repeat;
+}
+
+html.texture-2 {
+  --texture-image:
+    radial-gradient(circle, rgba(45, 212, 191, 0.16) 1.05px, transparent 1.2px),
+    radial-gradient(circle, rgba(167, 139, 250, 0.12) 0.95px, transparent 1.1px);
+  --texture-size: 14px 14px, 14px 14px;
+  --texture-repeat: repeat, repeat;
+  --texture-position: 0 0, 7px 7px;
+}
+
+html.texture-3 {
+  --texture-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' viewBox='0 0 180 90'%3E%3Cpath d='M0 24c22-16 44-16 66 0s44 16 66 0 44-16 66 0' fill='none' stroke='%232DD4BF' stroke-opacity='0.16' stroke-width='1.35'/%3E%3Cpath d='M0 54c22 16 44 16 66 0s44-16 66 0 44 16 66 0' fill='none' stroke='%23A78BFA' stroke-opacity='0.13' stroke-width='1.35'/%3E%3C/svg%3E");
+  --texture-size: 180px 90px;
+  --texture-repeat: repeat;
+}
+
+html.texture-1 {
+  --texture-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.118 0 0 0 0 0.165 0 0 0 0 0.290 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --texture-size: 160px 160px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--texture-image);
+  background-size: var(--texture-size);
+  background-repeat: var(--texture-repeat);
+  background-position: var(--texture-position, 0 0);
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+html.dtk-lite body::before,
+html.dtk-no-art body::before,
+html.texture-off body::before {
+  display: none;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -687,11 +738,21 @@ button:disabled {
 
 /* ---------- Homepage ---------- */
 .home {
+  --side-art: clamp(5.25rem, 17vw, 17.5rem);
+  --content-col: min(46rem, calc(100vw - 2 * var(--side-art) - 1.25rem));
   position: relative;
+}
+
+.home .home-wrap,
+.home .home-cards,
+.home .home-section,
+.home .footer-inner {
+  width: var(--content-col);
 }
 
 .home .site-header {
   position: relative;
+  z-index: 2;
   background: transparent;
   border-bottom: 0;
 }
@@ -822,7 +883,7 @@ button:disabled {
 }
 
 .home-section {
-  width: min(100% - 2 * var(--pad), 46rem);
+  width: min(100%, 46rem);
   margin: 2.75rem auto 0;
   padding: 1.5rem 1.25rem 1.6rem;
   background: rgba(30, 42, 74, 0.55);
@@ -929,10 +990,9 @@ html:not(.dtk-js) .lite-toggle {
 
 /* Decorative edge art sits behind content and loads after it. */
 .edge-art {
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  inset: 0;
   z-index: 1;
-  height: min(100vw * 0.5625, 52rem);
   pointer-events: none;
   overflow: hidden;
 }
@@ -940,9 +1000,37 @@ html:not(.dtk-js) .lite-toggle {
 .edge-art img {
   display: block;
   width: 100%;
+  height: auto;
+}
+
+.edge-art__desktop {
+  position: absolute;
+  inset: 0;
+}
+
+.edge-art__side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--side-art);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+}
+
+.edge-art__side--left {
+  left: 0;
+}
+
+.edge-art__side--right {
+  right: 0;
+}
+
+.edge-art__side img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: top center;
 }
 
 .edge-art__phone {
@@ -968,13 +1056,20 @@ html:not(.dtk-js) .lite-toggle {
     font-size: clamp(2.05rem, 8.6vw, 2.4rem);
   }
 
+  .home {
+    --side-art: 0rem;
+    --content-col: min(28rem, calc(100vw - 2 * var(--pad)));
+  }
+
   .home-cards {
     grid-template-columns: 1fr;
-    width: min(100%, 28rem);
+    width: var(--content-col);
   }
 
   .edge-art {
-    height: 7.1rem;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8.4rem;
   }
 
   .edge-art__desktop {
@@ -986,6 +1081,8 @@ html:not(.dtk-js) .lite-toggle {
     justify-content: space-between;
     align-items: flex-start;
     height: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
   }
 
   .edge-art__phone img {
@@ -995,8 +1092,8 @@ html:not(.dtk-js) .lite-toggle {
   }
 }
 
-@media (min-width: 48rem) and (max-width: 70rem) {
+@media (min-width: 48rem) and (max-width: 63.99rem) {
   .home-cards {
-    width: min(100%, 42rem);
+    grid-template-columns: 1fr;
   }
 }

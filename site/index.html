@@ -18,7 +18,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="img/brand/dtk-logo-horizontal-dark.svg" as="image" />
-  <link rel="stylesheet" href="theme.css?v=20261230" />
+  <link rel="stylesheet" href="theme.css?v=20261230c" />
   <link rel="stylesheet" href="assets/dtk-cta.css?v=20261230" />
   <script>
     document.documentElement.classList.add("dtk-js");
@@ -29,6 +29,10 @@
         var slow = c && (c.saveData || c.effectiveType === "2g" || c.effectiveType === "slow-2g" || c.effectiveType === "3g");
         if (lite || slow) document.documentElement.classList.add("dtk-no-art");
         if (lite) document.documentElement.classList.add("dtk-lite");
+        var texture = new URLSearchParams(location.search).get("texture");
+        if (texture === "1" || texture === "2" || texture === "3") {
+          document.documentElement.classList.add("texture-" + texture);
+        }
       } catch (e) {}
     })();
   </script>
@@ -123,7 +127,7 @@
 
       <section class="home-section" id="pricing" aria-labelledby="pricing-h">
         <h2 id="pricing-h">Pricing</h2>
-        <p class="price-note">All prices are pre-tax. Prices plus WA sales tax.</p>
+        <p class="price-note">Prices plus WA sales tax.</p>
         <dl class="price-list">
           <div>
             <dt>First phone consult</dt>
@@ -201,21 +205,26 @@
 
   <div class="edge-art" aria-hidden="true">
     <div class="edge-art__desktop">
-      <picture>
-        <source type="image/avif" data-srcset="img/edge/desktop-960.avif 960w, img/edge/desktop-1440.avif 1440w, img/edge/desktop-1920.avif 1920w" sizes="100vw" />
-        <source type="image/webp" data-srcset="img/edge/desktop-960.webp 960w, img/edge/desktop-1440.webp 1440w, img/edge/desktop-1920.webp 1920w" sizes="100vw" />
-        <img data-src="img/edge/desktop-1440.jpg" alt="" width="1920" height="1080" decoding="async" fetchpriority="low" />
+      <picture class="edge-art__side edge-art__side--left">
+        <source type="image/avif" data-srcset="img/edge/side-left-180.avif 180w, img/edge/side-left-280.avif 280w, img/edge/side-left-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+        <source type="image/webp" data-srcset="img/edge/side-left-180.webp 180w, img/edge/side-left-280.webp 280w, img/edge/side-left-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+        <img data-src="img/edge/side-left-280.jpg" alt="" width="430" height="1080" decoding="async" fetchpriority="low" />
+      </picture>
+      <picture class="edge-art__side edge-art__side--right">
+        <source type="image/avif" data-srcset="img/edge/side-right-180.avif 180w, img/edge/side-right-280.avif 280w, img/edge/side-right-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+        <source type="image/webp" data-srcset="img/edge/side-right-180.webp 180w, img/edge/side-right-280.webp 280w, img/edge/side-right-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+        <img data-src="img/edge/side-right-280.jpg" alt="" width="430" height="1080" decoding="async" fetchpriority="low" />
       </picture>
     </div>
     <div class="edge-art__phone">
       <picture>
-        <source type="image/avif" data-srcset="img/edge/phone-left-210.avif 210w, img/edge/phone-left-320.avif 320w, img/edge/phone-left-420.avif 420w" sizes="7.4rem" />
-        <source type="image/webp" data-srcset="img/edge/phone-left-210.webp 210w, img/edge/phone-left-320.webp 320w, img/edge/phone-left-420.webp 420w" sizes="7.4rem" />
+        <source type="image/avif" data-srcset="img/edge/phone-left-210.avif 210w, img/edge/phone-left-320.avif 320w, img/edge/phone-left-420.avif 420w" sizes="6.6rem" />
+        <source type="image/webp" data-srcset="img/edge/phone-left-210.webp 210w, img/edge/phone-left-320.webp 320w, img/edge/phone-left-420.webp 420w" sizes="6.6rem" />
         <img data-src="img/edge/phone-left-320.jpg" alt="" width="420" height="430" decoding="async" fetchpriority="low" />
       </picture>
       <picture>
-        <source type="image/avif" data-srcset="img/edge/phone-right-210.avif 210w, img/edge/phone-right-320.avif 320w, img/edge/phone-right-420.avif 420w" sizes="7.4rem" />
-        <source type="image/webp" data-srcset="img/edge/phone-right-210.webp 210w, img/edge/phone-right-320.webp 320w, img/edge/phone-right-420.webp 420w" sizes="7.4rem" />
+        <source type="image/avif" data-srcset="img/edge/phone-right-210.avif 210w, img/edge/phone-right-320.avif 320w, img/edge/phone-right-420.avif 420w" sizes="6.6rem" />
+        <source type="image/webp" data-srcset="img/edge/phone-right-210.webp 210w, img/edge/phone-right-320.webp 320w, img/edge/phone-right-420.webp 420w" sizes="6.6rem" />
         <img data-src="img/edge/phone-right-320.jpg" alt="" width="420" height="430" decoding="async" fetchpriority="low" />
       </picture>
     </div>
@@ -223,10 +232,15 @@
   <noscript>
     <div class="edge-art" aria-hidden="true">
       <div class="edge-art__desktop">
-        <picture>
-          <source type="image/avif" srcset="img/edge/desktop-960.avif 960w, img/edge/desktop-1440.avif 1440w, img/edge/desktop-1920.avif 1920w" sizes="100vw" />
-          <source type="image/webp" srcset="img/edge/desktop-960.webp 960w, img/edge/desktop-1440.webp 1440w, img/edge/desktop-1920.webp 1920w" sizes="100vw" />
-          <img src="img/edge/desktop-1440.jpg" alt="" width="1920" height="1080" decoding="async" />
+        <picture class="edge-art__side edge-art__side--left">
+          <source type="image/avif" srcset="img/edge/side-left-180.avif 180w, img/edge/side-left-280.avif 280w, img/edge/side-left-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+          <source type="image/webp" srcset="img/edge/side-left-180.webp 180w, img/edge/side-left-280.webp 280w, img/edge/side-left-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+          <img src="img/edge/side-left-280.jpg" alt="" width="430" height="1080" decoding="async" />
+        </picture>
+        <picture class="edge-art__side edge-art__side--right">
+          <source type="image/avif" srcset="img/edge/side-right-180.avif 180w, img/edge/side-right-280.avif 280w, img/edge/side-right-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+          <source type="image/webp" srcset="img/edge/side-right-180.webp 180w, img/edge/side-right-280.webp 280w, img/edge/side-right-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
+          <img src="img/edge/side-right-280.jpg" alt="" width="430" height="1080" decoding="async" />
         </picture>
       </div>
       <div class="edge-art__phone">
@@ -236,7 +250,7 @@
     </div>
   </noscript>
 
-  <script src="js/site.js?v=20261230" defer></script>
-  <script src="js/home.js?v=20261230" defer></script>
+  <script src="js/site.js?v=20261230b" defer></script>
+  <script src="js/home.js?v=20261230b" defer></script>
 </body>
 </html>
