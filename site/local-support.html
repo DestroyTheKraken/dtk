@@ -16,9 +16,20 @@
   <meta property="og:url" content="https://www.destroythekraken.com/local-support" />
   <meta property="og:type" content="website" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="theme.css?v=20261230" />
+  <link rel="stylesheet" href="theme.css?v=20261230c" />
   <link rel="stylesheet" href="assets/dtk-cta.css?v=20261230" />
-  <script>document.documentElement.classList.add("dtk-js");</script>
+  <script>
+    document.documentElement.classList.add("dtk-js");
+    (function () {
+      try {
+        var lite = localStorage.getItem("dtk-lite") === "1";
+        var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var slow = c && (c.saveData || c.effectiveType === "2g" || c.effectiveType === "slow-2g" || c.effectiveType === "3g");
+        if (lite || slow) document.documentElement.classList.add("dtk-no-art");
+        if (lite) document.documentElement.classList.add("dtk-lite");
+      } catch (e) {}
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -244,7 +255,7 @@
     <section class="band dtk-pricing" id="pricing" aria-labelledby="pricing-h">
       <div class="band-inner">
         <h2 id="pricing-h">Simple, upfront pricing</h2>
-        <p>All prices are pre-tax. Prices plus WA sales tax.</p>
+        <p>Prices plus WA sales tax.</p>
         <dl class="dtk-price-list">
           <div class="dtk-price">
             <dt>First phone consult</dt>
