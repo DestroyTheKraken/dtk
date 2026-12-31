@@ -1499,7 +1499,7 @@ html:not(.dtk-js) .lite-toggle {
 
 @media (max-width: 47.99rem) {
   .home .header-inner {
-    padding-top: 8.1rem;
+    padding-top: 7.4rem;
   }
 
   .home .brand img {
@@ -1524,7 +1524,7 @@ html:not(.dtk-js) .lite-toggle {
   .edge-art {
     position: absolute;
     inset: 0 0 auto;
-    height: 11.2rem;
+    height: 8.6rem;
   }
 
   .edge-art__desktop {
@@ -1535,23 +1535,23 @@ html:not(.dtk-js) .lite-toggle {
     display: block;
     position: relative;
     height: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
   }
 
   .edge-art__phone img {
     position: absolute;
-    top: -1.35rem;
-    width: 9.1rem;
+    top: -0.35rem;
+    width: 6.4rem;
     height: auto;
   }
 
   .edge-art__phone .edge-art__curl--left {
-    left: -2.35rem;
+    left: -0.35rem;
   }
 
   .edge-art__phone .edge-art__curl--right {
-    right: -2.35rem;
+    right: -0.35rem;
   }
 }
 
