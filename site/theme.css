@@ -1463,8 +1463,9 @@ html:not(.dtk-js) .lite-toggle {
 .edge-art__stack {
   position: absolute;
   top: 0;
-  height: 100vh;
-  width: calc(100vh * 420 / 1120);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 1120;
   max-width: 100%;
 }
 
@@ -1524,7 +1525,7 @@ html:not(.dtk-js) .lite-toggle {
   .edge-art {
     position: absolute;
     inset: 0 0 auto;
-    height: 8.4rem;
+    height: 8.6rem;
   }
 
   .edge-art__desktop {
@@ -1532,18 +1533,26 @@ html:not(.dtk-js) .lite-toggle {
   }
 
   .edge-art__phone {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    display: block;
+    position: relative;
     height: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
   }
 
   .edge-art__phone img {
-    width: 6.6rem;
+    position: absolute;
+    top: -0.35rem;
+    width: 6.4rem;
     height: auto;
-    object-fit: contain;
+  }
+
+  .edge-art__phone .edge-art__curl--left {
+    left: -0.35rem;
+  }
+
+  .edge-art__phone .edge-art__curl--right {
+    right: -0.35rem;
   }
 }
 
@@ -1551,4 +1560,44 @@ html:not(.dtk-js) .lite-toggle {
   .home-cards {
     grid-template-columns: 1fr;
   }
+
+  /* The side gutter is too narrow for the hanging arms to start at the top
+     and keep their proportions, so the spiral header is used here. */
+  .home .header-inner {
+    padding-top: 9.5rem;
+  }
+
+  .edge-art {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13.5rem;
+  }
+
+  .edge-art__desktop {
+    display: none;
+  }
+
+  .edge-art__phone {
+    display: block;
+    position: relative;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+  }
+
+  .edge-art__phone img {
+    position: absolute;
+    top: -0.6rem;
+    width: 12.5rem;
+    height: auto;
+  }
+
+  .edge-art__phone .edge-art__curl--left {
+    left: -0.4rem;
+  }
+
+  .edge-art__phone .edge-art__curl--right {
+    right: -0.4rem;
+  }
 }
+
