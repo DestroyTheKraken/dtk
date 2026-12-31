@@ -1450,6 +1450,7 @@ html:not(.dtk-js) .lite-toggle {
   bottom: 0;
   width: var(--side-art);
   overflow: visible;
+  container-type: size;
 }
 
 .edge-art__side--left {
@@ -1463,9 +1464,10 @@ html:not(.dtk-js) .lite-toggle {
 .edge-art__stack {
   position: absolute;
   top: 0;
-  width: 100%;
+  /* Keep the longer arms in proportion, inside the gutter, and no taller than the page. */
+  width: min(100%, calc(100cqh * 420 / 4000));
   height: auto;
-  aspect-ratio: 420 / 1120;
+  aspect-ratio: 420 / 4000;
   max-width: 100%;
 }
 
