@@ -1524,7 +1524,7 @@ html:not(.dtk-js) .lite-toggle {
   .edge-art {
     position: absolute;
     inset: 0 0 auto;
-    height: 8.6rem;
+    height: 8.4rem;
   }
 
   .edge-art__desktop {
@@ -1532,26 +1532,18 @@ html:not(.dtk-js) .lite-toggle {
   }
 
   .edge-art__phone {
-    display: block;
-    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     height: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
   }
 
   .edge-art__phone img {
-    position: absolute;
-    top: -0.35rem;
-    width: 6.4rem;
+    width: 6.6rem;
     height: auto;
-  }
-
-  .edge-art__phone .edge-art__curl--left {
-    left: -0.35rem;
-  }
-
-  .edge-art__phone .edge-art__curl--right {
-    right: -0.35rem;
+    object-fit: contain;
   }
 }
 

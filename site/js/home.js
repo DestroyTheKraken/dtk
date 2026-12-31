@@ -34,6 +34,9 @@
 
   const hydrateArt = () => {
     if (root.classList.contains("dtk-no-art") || root.classList.contains("dtk-lite")) return;
+    document.querySelectorAll(".edge-art source[data-srcset]").forEach((source) => {
+      source.srcset = source.getAttribute("data-srcset");
+    });
     document.querySelectorAll(".edge-art img[data-src]").forEach((img) => {
       img.src = img.getAttribute("data-src");
     });
