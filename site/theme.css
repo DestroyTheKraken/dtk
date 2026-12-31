@@ -1464,8 +1464,8 @@ html:not(.dtk-js) .lite-toggle {
 .edge-art__stack {
   position: absolute;
   top: 0;
-  /* Keep the longer arms in proportion, inside the gutter, and no taller than the page. */
-  width: min(100%, calc(100cqh * 420 / 4000));
+  /* Half the previous hang: about half the full page, still inside the gutter. */
+  width: min(100%, calc(50cqh * 420 / 4000));
   height: auto;
   aspect-ratio: 420 / 4000;
   max-width: 100%;
