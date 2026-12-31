@@ -737,23 +737,17 @@ button:disabled {
 
 /* ---------- Homepage ---------- */
 .home {
-  --side-art: clamp(5.25rem, 17vw, 17.5rem);
+  --side-art: clamp(6.5rem, 22vw, 22rem);
   --content-col: min(46rem, calc(100vw - 2 * var(--side-art) - 1.25rem));
   position: relative;
 }
 
 @media (min-width: 48rem) {
   .home {
-    --side-art: clamp(8.5rem, 13vw, 15rem);
+    --side-art: min(24rem, 20vw, calc(100vh * 420 / 1120));
     --content-max: 75rem;
-    --content-col: min(var(--content-max), calc(100vw - 2 * var(--side-art) - 2.5rem));
+    --content-col: min(var(--content-max), calc(100vw - 2 * var(--side-art) - 2rem));
     font-size: 1.2rem;
-  }
-}
-
-@media (min-width: 120rem) {
-  .home {
-    --side-art: clamp(13rem, 14vw, 18.5rem);
   }
 }
 
@@ -1455,7 +1449,7 @@ html:not(.dtk-js) .lite-toggle {
   top: 0;
   bottom: 0;
   width: var(--side-art);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .edge-art__side--left {
@@ -1466,25 +1460,32 @@ html:not(.dtk-js) .lite-toggle {
   right: 0;
 }
 
-@media (min-width: 120rem) {
-  .edge-art__side--left {
-    left: max(0px, calc(50% - (var(--content-col) / 2) - var(--side-art) - 0.4rem));
-  }
-
-  .edge-art__side--right {
-    right: max(0px, calc(50% - (var(--content-col) / 2) - var(--side-art) - 0.4rem));
-  }
+.edge-art__stack {
+  position: absolute;
+  top: 0;
+  height: 100vh;
+  width: calc(100vh * 420 / 1120);
+  max-width: 100%;
 }
 
-.edge-art__body,
+.edge-art__side--left .edge-art__stack {
+  left: 0;
+}
+
+.edge-art__side--right .edge-art__stack {
+  right: 0;
+}
+
+.edge-art__stack img,
 .edge-art__curl {
   display: block;
 }
 
-.edge-art__body {
-  position: relative;
+.edge-art__stack img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .edge-art__phone {
@@ -1498,7 +1499,7 @@ html:not(.dtk-js) .lite-toggle {
 
 @media (max-width: 47.99rem) {
   .home .header-inner {
-    padding-top: 7.4rem;
+    padding-top: 8.1rem;
   }
 
   .home .brand img {
@@ -1523,7 +1524,7 @@ html:not(.dtk-js) .lite-toggle {
   .edge-art {
     position: absolute;
     inset: 0 0 auto;
-    height: 8.6rem;
+    height: 11.2rem;
   }
 
   .edge-art__desktop {
@@ -1534,23 +1535,23 @@ html:not(.dtk-js) .lite-toggle {
     display: block;
     position: relative;
     height: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
   }
 
   .edge-art__phone img {
     position: absolute;
-    top: -0.35rem;
-    width: 6.4rem;
+    top: -1.35rem;
+    width: 9.1rem;
     height: auto;
   }
 
   .edge-art__phone .edge-art__curl--left {
-    left: -0.35rem;
+    left: -2.35rem;
   }
 
   .edge-art__phone .edge-art__curl--right {
-    right: -0.35rem;
+    right: -2.35rem;
   }
 }
 
