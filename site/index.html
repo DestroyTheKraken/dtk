@@ -18,7 +18,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="img/brand/dtk-logo-horizontal-dark.svg" as="image" />
-  <link rel="stylesheet" href="theme.css?v=20261230c" />
+  <link rel="stylesheet" href="theme.css?v=20261231" />
   <link rel="stylesheet" href="assets/dtk-cta.css?v=20261230" />
   <script>
     document.documentElement.classList.add("dtk-js");
@@ -125,54 +125,110 @@
         </li>
       </ul>
 
-      <section class="home-section" id="pricing" aria-labelledby="pricing-h">
-        <h2 id="pricing-h">Pricing</h2>
-        <p class="price-note">Prices plus WA sales tax.</p>
-        <dl class="price-list">
-          <div>
-            <dt>First phone consult</dt>
-            <dd>Free</dd>
+      <div class="pricing-wrap">
+        <section class="pricing" id="pricing" aria-labelledby="pricing-h">
+          <div class="pricing__head">
+            <h2 id="pricing-h">Pricing</h2>
+            <p class="pricing__tax">Prices plus WA sales tax.</p>
           </div>
-          <div>
-            <dt>On-site diagnostic</dt>
-            <dd>$25, credited toward approved work</dd>
+          <nav class="pricing__jump" aria-label="Pricing sections">
+            <span class="pricing__jump-label">On this page:</span>
+            <a href="#pricing-it">Computer &amp; IT Help</a>
+            <a href="#pricing-web">Websites</a>
+          </nav>
+          <div class="discount">
+            <p class="discount__title">Senior / veteran discount</p>
+            <p class="discount__sub">10% off Standard Optimization and quoted jobs.</p>
+            <div class="discount__choices" role="group" aria-label="Senior / veteran discount">
+              <button type="button" class="discount__choice" data-discount="off" aria-pressed="true">Regular prices</button>
+              <button type="button" class="discount__choice" data-discount="on" aria-pressed="false">Senior / veteran prices</button>
+            </div>
+            <p class="discount__status" aria-live="polite">Showing <strong>regular prices</strong>.</p>
           </div>
-          <div>
-            <dt>Standard Optimization (up to 90 min)</dt>
-            <dd>$59 remote · $79 on-site · $99 long trip</dd>
+          <div class="pricing__group" id="pricing-it">
+            <h3 class="pricing__group-title">Computer &amp; IT Help</h3>
+            <ul class="pricing__list">
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">First phone consult</div>
+                </div>
+                <div class="pricing__price pricing__price--free">Free</div>
+              </li>
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">On-site diagnostic</div>
+                  <div class="pricing__desc">Credited toward approved work</div>
+                </div>
+                <div class="pricing__price">$25</div>
+              </li>
+              <li class="pricing__item pricing__item--rates" data-discount="true">
+                <div>
+                  <div class="pricing__name">Standard Optimization <span class="badge" hidden>10% off</span></div>
+                  <div class="pricing__desc">Up to 90 min</div>
+                </div>
+                <div class="rates">
+                  <div class="rate" data-amount="59"><span>Remote</span><strong>$59</strong></div>
+                  <div class="rate" data-amount="79"><span>On-site</span><strong>$79</strong></div>
+                  <div class="rate" data-amount="99"><span>Long trip</span><strong>$99</strong></div>
+                </div>
+              </li>
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">Follow-up consult</div>
+                  <div class="pricing__desc">20 min</div>
+                </div>
+                <div class="pricing__price">$25</div>
+              </li>
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">Remote help or training</div>
+                </div>
+                <div class="pricing__price">$49/hour</div>
+              </li>
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">3-hour prepaid block</div>
+                  <div class="pricing__desc">Use within 6 months</div>
+                </div>
+                <div class="pricing__price">$135</div>
+              </li>
+              <li class="pricing__item">
+                <div>
+                  <div class="pricing__name">Care plan</div>
+                  <div class="pricing__desc">30 min/month</div>
+                </div>
+                <div class="pricing__price">$29/month</div>
+              </li>
+            </ul>
           </div>
-          <div>
-            <dt>Follow-up consult (20 min)</dt>
-            <dd>$25</dd>
+          <div class="pricing__group" id="pricing-web">
+            <h3 class="pricing__group-title">Websites</h3>
+            <div class="plans">
+              <div class="plan">
+                <h3>Basic</h3>
+                <div class="pricing__price">$500</div>
+                <p>3 pages</p>
+              </div>
+              <div class="plan">
+                <h3>Business</h3>
+                <div class="pricing__price">$900</div>
+                <p>5 pages plus ordering or booking</p>
+              </div>
+              <div class="plan">
+                <h3>You Own Everything</h3>
+                <div class="pricing__price">$1,500</div>
+              </div>
+            </div>
           </div>
-          <div>
-            <dt>Remote help or training</dt>
-            <dd>$49/hour</dd>
+          <div class="pricing__notes">
+            <p>Clients pay hosting and domain providers directly.</p>
+            <p>10% senior/veteran discount on Standard Optimization and quoted jobs.</p>
           </div>
-          <div>
-            <dt>3-hour prepaid block</dt>
-            <dd>$135, use within 6 months</dd>
+          <div class="pricing__call">
+            <a href="tel:+15095577298">Call or text (509) 557-7298</a>
           </div>
-          <div>
-            <dt>Care plan</dt>
-            <dd>$29/month (30 min/month)</dd>
-          </div>
-          <div>
-            <dt>Websites: Basic</dt>
-            <dd>$500 (3 pages)</dd>
-          </div>
-          <div>
-            <dt>Websites: Business</dt>
-            <dd>$900 (5 pages plus ordering or booking)</dd>
-          </div>
-          <div>
-            <dt>Websites: You Own Everything</dt>
-            <dd>$1,500</dd>
-          </div>
-        </dl>
-        <p class="price-extra">Clients pay hosting and domain providers directly.</p>
-        <p class="price-extra">10% senior/veteran discount on Standard Optimization and quoted jobs.</p>
-      </section>
+        </section>
+      </div>
 
       <section class="home-section" id="hours" aria-labelledby="hours-h">
         <h2 id="hours-h">Hours</h2>
@@ -205,52 +261,87 @@
 
   <div class="edge-art" aria-hidden="true">
     <div class="edge-art__desktop">
-      <picture class="edge-art__side edge-art__side--left">
-        <source type="image/avif" data-srcset="img/edge/side-left-180.avif 180w, img/edge/side-left-280.avif 280w, img/edge/side-left-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-        <source type="image/webp" data-srcset="img/edge/side-left-180.webp 180w, img/edge/side-left-280.webp 280w, img/edge/side-left-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-        <img data-src="img/edge/side-left-280.jpg" alt="" width="430" height="1080" decoding="async" fetchpriority="low" />
-      </picture>
-      <picture class="edge-art__side edge-art__side--right">
-        <source type="image/avif" data-srcset="img/edge/side-right-180.avif 180w, img/edge/side-right-280.avif 280w, img/edge/side-right-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-        <source type="image/webp" data-srcset="img/edge/side-right-180.webp 180w, img/edge/side-right-280.webp 280w, img/edge/side-right-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-        <img data-src="img/edge/side-right-280.jpg" alt="" width="430" height="1080" decoding="async" fetchpriority="low" />
-      </picture>
+      <div class="edge-art__side edge-art__side--left">
+        <div class="edge-art__canvas">
+          <img class="edge-art__body" data-src="img/tentacles/side-left-body.svg" alt="" width="340" height="9800" decoding="async" fetchpriority="low" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:0" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:6.3265%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:12.6531%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:18.9796%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:25.5102%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:31.8367%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:38.3673%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:44.6939%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:51.2245%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:57.5510%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:63.8776%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:70.4082%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:76.7347%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:83.0612%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:89.5918%" decoding="async" />
+        </div>
+      </div>
+      <div class="edge-art__side edge-art__side--right">
+        <div class="edge-art__canvas">
+          <img class="edge-art__body" data-src="img/tentacles/side-right-body.svg" alt="" width="340" height="9800" decoding="async" fetchpriority="low" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:0" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:6.3265%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:12.6531%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:18.9796%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:25.5102%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:31.8367%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:38.3673%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:44.6939%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:51.2245%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:57.5510%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:63.8776%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:70.4082%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:76.7347%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:83.0612%" decoding="async" />
+          <img class="edge-art__curl" data-src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:89.5918%" decoding="async" />
+        </div>
+      </div>
     </div>
     <div class="edge-art__phone">
-      <picture>
-        <source type="image/avif" data-srcset="img/edge/phone-left-210.avif 210w, img/edge/phone-left-320.avif 320w, img/edge/phone-left-420.avif 420w" sizes="6.6rem" />
-        <source type="image/webp" data-srcset="img/edge/phone-left-210.webp 210w, img/edge/phone-left-320.webp 320w, img/edge/phone-left-420.webp 420w" sizes="6.6rem" />
-        <img data-src="img/edge/phone-left-320.jpg" alt="" width="420" height="430" decoding="async" fetchpriority="low" />
-      </picture>
-      <picture>
-        <source type="image/avif" data-srcset="img/edge/phone-right-210.avif 210w, img/edge/phone-right-320.avif 320w, img/edge/phone-right-420.avif 420w" sizes="6.6rem" />
-        <source type="image/webp" data-srcset="img/edge/phone-right-210.webp 210w, img/edge/phone-right-320.webp 320w, img/edge/phone-right-420.webp 420w" sizes="6.6rem" />
-        <img data-src="img/edge/phone-right-320.jpg" alt="" width="420" height="430" decoding="async" fetchpriority="low" />
-      </picture>
+      <img class="edge-art__curl edge-art__curl--left" data-src="img/tentacles/left-1.svg" alt="" width="300" height="440" decoding="async" />
+      <img class="edge-art__curl edge-art__curl--right" data-src="img/tentacles/right-1.svg" alt="" width="300" height="440" decoding="async" />
     </div>
   </div>
   <noscript>
     <div class="edge-art" aria-hidden="true">
       <div class="edge-art__desktop">
-        <picture class="edge-art__side edge-art__side--left">
-          <source type="image/avif" srcset="img/edge/side-left-180.avif 180w, img/edge/side-left-280.avif 280w, img/edge/side-left-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-          <source type="image/webp" srcset="img/edge/side-left-180.webp 180w, img/edge/side-left-280.webp 280w, img/edge/side-left-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-          <img src="img/edge/side-left-280.jpg" alt="" width="430" height="1080" decoding="async" />
-        </picture>
-        <picture class="edge-art__side edge-art__side--right">
-          <source type="image/avif" srcset="img/edge/side-right-180.avif 180w, img/edge/side-right-280.avif 280w, img/edge/side-right-430.avif 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-          <source type="image/webp" srcset="img/edge/side-right-180.webp 180w, img/edge/side-right-280.webp 280w, img/edge/side-right-430.webp 430w" sizes="(max-width: 70rem) 18vw, 15.5rem" />
-          <img src="img/edge/side-right-280.jpg" alt="" width="430" height="1080" decoding="async" />
-        </picture>
+        <div class="edge-art__side edge-art__side--left">
+          <div class="edge-art__canvas">
+            <img class="edge-art__body" src="img/tentacles/side-left-body.svg" alt="" width="340" height="9800" />
+            <img class="edge-art__curl" src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:0" />
+            <img class="edge-art__curl" src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:6.3265%" />
+            <img class="edge-art__curl" src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:12.6531%" />
+            <img class="edge-art__curl" src="img/tentacles/left-1.svg" alt="" width="300" height="440" style="top:18.9796%" />
+            <img class="edge-art__curl" src="img/tentacles/left-2.svg" alt="" width="300" height="420" style="top:25.5102%" />
+            <img class="edge-art__curl" src="img/tentacles/left-3.svg" alt="" width="300" height="420" style="top:31.8367%" />
+          </div>
+        </div>
+        <div class="edge-art__side edge-art__side--right">
+          <div class="edge-art__canvas">
+            <img class="edge-art__body" src="img/tentacles/side-right-body.svg" alt="" width="340" height="9800" />
+            <img class="edge-art__curl" src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:0" />
+            <img class="edge-art__curl" src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:6.3265%" />
+            <img class="edge-art__curl" src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:12.6531%" />
+            <img class="edge-art__curl" src="img/tentacles/right-1.svg" alt="" width="300" height="440" style="top:18.9796%" />
+            <img class="edge-art__curl" src="img/tentacles/right-2.svg" alt="" width="300" height="420" style="top:25.5102%" />
+            <img class="edge-art__curl" src="img/tentacles/right-3.svg" alt="" width="300" height="420" style="top:31.8367%" />
+          </div>
+        </div>
       </div>
       <div class="edge-art__phone">
-        <img src="img/edge/phone-left-320.jpg" alt="" width="420" height="430" />
-        <img src="img/edge/phone-right-320.jpg" alt="" width="420" height="430" />
+        <img class="edge-art__curl edge-art__curl--left" src="img/tentacles/left-1.svg" alt="" width="300" height="440" />
+        <img class="edge-art__curl edge-art__curl--right" src="img/tentacles/right-1.svg" alt="" width="300" height="440" />
       </div>
     </div>
   </noscript>
 
   <script src="js/site.js?v=20261230b" defer></script>
-  <script src="js/home.js?v=20261230b" defer></script>
+  <script src="js/home.js?v=20261231" defer></script>
+  <script src="js/pricing.js?v=20261231" defer></script>
 </body>
 </html>
